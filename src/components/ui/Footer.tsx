@@ -36,7 +36,7 @@ export default function Footer() {
         </a>
       </div>
       <p className="text-xs font-hand opacity-60" style={{ color: 'var(--cream)' }}>
-        © 2026 ericknvp.dev — pintado a mano en Pereira, Colombia
+        {t.footer.copyright}
       </p>
     </footer>
   )

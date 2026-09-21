@@ -72,13 +72,13 @@ export default function Contact() {
                 transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
                 className="py-10 flex flex-col items-center gap-3"
               >
-                <p className="font-display text-2xl" style={{ color: 'var(--terracotta-deep)' }}>¡Enviado!</p>
-                <p className="text-sm text-ink-soft">Mensaje enviado</p>
+                <p className="font-display text-2xl" style={{ color: 'var(--terracotta-deep)' }}>{t.contact.sentTitle}</p>
+                <p className="text-sm text-ink-soft">{t.contact.sentDesc}</p>
                 <button
                   onClick={() => setStatus('idle')}
                   className="mt-4 text-xs font-semibold uppercase tracking-wide opacity-50 hover:opacity-100 transition-opacity"
                 >
-                  Enviar otro
+                  {t.contact.sendAnother}
                 </button>
               </motion.div>
             ) : (
@@ -137,7 +137,7 @@ export default function Contact() {
                       className="text-xs text-center"
                       style={{ color: 'var(--terracotta-deep)' }}
                     >
-                      Hubo un error al enviar. Intenta de nuevo.
+                      {t.contact.error}
                     </motion.p>
                   )}
                 </AnimatePresence>
@@ -148,7 +148,7 @@ export default function Contact() {
                   className="btn-paint w-full py-3.5 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
                   style={{ background: 'var(--mustard)' }}
                 >
-                  {status === 'loading' ? 'Enviando...' : t.contact.send}
+                  {status === 'loading' ? t.contact.sending : t.contact.send}
                 </button>
               </motion.form>
             )}

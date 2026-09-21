@@ -22,6 +22,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (saved === 'en' || saved === 'es') setLocale(saved)
   }, [])
 
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
   const toggle = () => {
     setLocale((prev) => {
       const next = prev === 'en' ? 'es' : 'en'
