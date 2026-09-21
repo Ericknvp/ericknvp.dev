@@ -208,7 +208,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: 'var(--terracotta)' }} />
                 <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: 'var(--terracotta)' }} />
               </span>
-              {t.about.facts.Available}
+              {t.hero.availableTag}
             </motion.div>
           </motion.div>
         </div>
