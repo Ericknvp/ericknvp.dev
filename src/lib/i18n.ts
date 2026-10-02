@@ -44,6 +44,13 @@ export const translations = {
       result: 'Result',
       items: [
         {
+          title: 'MiKarta',
+          description: 'Digital menu platform for restaurants in Colombia. One QR code, forever — the owner edits prices, photos, and sold-out dishes from their phone in seconds.',
+          problem: "Restaurants reprint their menu every time a price changes or a dish sells out, so the one in the customer's hands is almost always wrong.",
+          approach: 'I built a self-serve editor where an owner updates prices, photos, and sold-out flags from their phone, and the public QR menu updates live, with orders routed straight to WhatsApp.',
+          result: 'A menu that stays accurate without reprinting anything — 4 restaurants are currently using MiKarta.',
+        },
+        {
           title: 'Monedo',
           description: 'Mobile personal finance app with income/expense tracking, savings goals, and monthly statistics. Built with Flutter and Firebase.',
           problem: 'Most people start tracking money in a notes app or a spreadsheet, then quit within a week because logging an expense takes too many taps.',
@@ -56,13 +63,6 @@ export const translations = {
           problem: 'Small tourism businesses were running reservations through WhatsApp threads and spreadsheets — no visibility, no history, no way to trust what happened.',
           approach: 'I built a platform on Flask, MySQL and MongoDB that combines a travelers’ social feed, verified business profiles, and real-time booking with full audit logging on every action.',
           result: 'One system where travelers and businesses meet, with every reservation traceable end-to-end.',
-        },
-        {
-          title: 'VALU',
-          description: 'SaaS platform for restaurants that automates orders, inventory, and daily operations through AI agents, real-time analytics, and integrations with the tools they already use.',
-          problem: 'Small restaurants lose hours every week coordinating orders, inventory, and shifts by hand, and the automation tools out there are built for a different kind of business.',
-          approach: 'I’m building agents that plug directly into the tools a restaurant already uses (POS, suppliers, shifts), with real-time analytics on top, so automation ships without hiring a technical team.',
-          result: 'In development — the first restaurant workflows ship soon.',
         },
       ],
     },
@@ -130,6 +130,13 @@ export const translations = {
       result: 'Resultado',
       items: [
         {
+          title: 'MiKarta',
+          description: 'Plataforma de menú digital para restaurantes en Colombia. Un solo QR, para siempre — el dueño edita precios, fotos y platos agotados desde el celular en segundos.',
+          problem: 'Los restaurantes reimprimen la carta cada vez que cambia un precio o se agota un plato, así que la que tiene el cliente en la mano casi nunca está al día.',
+          approach: 'Construí un editor de autoservicio donde el dueño actualiza precios, fotos y platos agotados desde el celular, y el menú público con QR se actualiza en vivo, con pedidos que llegan directo a WhatsApp.',
+          result: 'Una carta que se mantiene al día sin reimprimir nada — actualmente 4 restaurantes están utilizando MiKarta.',
+        },
+        {
           title: 'Monedo',
           description: 'App móvil de finanzas personales con seguimiento de ingresos, gastos, metas de ahorro y estadísticas mensuales. Construida con Flutter y Firebase.',
           problem: 'La mayoría empieza a llevar sus finanzas en notas o Excel y lo abandona en una semana porque registrar un gasto toma demasiados pasos.',
@@ -142,13 +149,6 @@ export const translations = {
           problem: 'Los negocios turísticos pequeños gestionaban reservas por WhatsApp y hojas de cálculo, sin visibilidad, historial ni forma de confiar en lo que realmente pasó.',
           approach: 'Construí una plataforma con Flask, MySQL y MongoDB que combina un feed social de viajeros, perfiles de negocio verificados y reservas en tiempo real con auditoría automática de cada acción.',
           result: 'Un solo sistema donde viajeros y negocios se encuentran, con cada reserva trazable de principio a fin.',
-        },
-        {
-          title: 'VALU',
-          description: 'Plataforma SaaS para restaurantes que automatiza pedidos, inventario y operación diaria mediante agentes de IA, analítica en tiempo real e integraciones con las herramientas que ya usan.',
-          problem: 'Los restaurantes pequeños pierden horas cada semana coordinando pedidos, inventario y turnos a mano, y las herramientas de automatización que existen están pensadas para otro tipo de negocio.',
-          approach: 'Estoy construyendo agentes que se conectan directamente a las herramientas que un restaurante ya usa (POS, proveedores, turnos), con analítica en tiempo real, para automatizar sin contratar un equipo técnico.',
-          result: 'En desarrollo — los primeros flujos para restaurantes salen pronto.',
         },
       ],
     },

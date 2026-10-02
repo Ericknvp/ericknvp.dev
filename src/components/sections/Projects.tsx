@@ -9,12 +9,13 @@ import WallTexture from '../ui/WallTexture'
 import TornEdge from '../ui/TornEdge'
 import { useParallax } from '@/lib/useParallax'
 
+const MIKARTA_SHOTS = ['/images/mikarta/landing.jpg', '/images/mikarta/editor.jpg', '/images/mikarta/menu.jpg']
 const MONEDO_STORE_SHOTS = ['/images/monedo/store-1.png', '/images/monedo/store-2.png', '/images/monedo/store-3.png']
 
 const projectMeta = [
-  { ground: 'var(--mustard)',    tech: ['Flutter', 'Dart', 'Firebase'],                video: null,                    href: 'https://github.com/Ericknvp/monedo',   liveHref: 'https://monedo-e7849.web.app', upcoming: false, vertical: true,  storeShots: MONEDO_STORE_SHOTS as string[] | undefined, caseStudy: true },
-  { ground: 'var(--terracotta)', tech: ['Python', 'Flask', 'MySQL', 'MongoDB'],        video: '/videos/travelia.mp4', href: 'https://github.com/Ericknvp/Travelia', liveHref: null,                           upcoming: false, vertical: false, storeShots: undefined as string[] | undefined,         caseStudy: false },
-  { ground: 'var(--blue)',       tech: ['React', 'Node.js', 'Supabase', 'Capacitor'], video: null,                   href: null,                                   liveHref: null,                           upcoming: true,  vertical: false, storeShots: undefined as string[] | undefined,         caseStudy: false },
+  { ground: 'var(--guayaba)',    tech: ['Next.js', 'Supabase', 'TypeScript', 'Tailwind'], video: null,                    href: 'https://github.com/Ericknvp/mikarta',  liveHref: 'https://mikarta.co',           upcoming: false, vertical: false, storeShots: MIKARTA_SHOTS as string[] | undefined,      caseStudy: true, shotAspect: '16 / 10', shotWidth: 'clamp(220px, 46vw, 340px)', shotAlt: 'MiKarta screenshot' },
+  { ground: 'var(--mustard)',    tech: ['Flutter', 'Dart', 'Firebase'],                video: null,                    href: 'https://github.com/Ericknvp/monedo',   liveHref: 'https://monedo-e7849.web.app', upcoming: false, vertical: true,  storeShots: MONEDO_STORE_SHOTS as string[] | undefined, caseStudy: true, shotAspect: undefined as string | undefined, shotWidth: undefined as string | undefined, shotAlt: 'Monedo store screenshot' },
+  { ground: 'var(--terracotta)', tech: ['Python', 'Flask', 'MySQL', 'MongoDB'],        video: '/videos/travelia.mp4', href: 'https://github.com/Ericknvp/Travelia', liveHref: null,                           upcoming: false, vertical: false, storeShots: undefined as string[] | undefined,         caseStudy: false, shotAspect: undefined as string | undefined, shotWidth: undefined as string | undefined, shotAlt: undefined as string | undefined },
 ]
 
 function ProjectCard({
@@ -51,11 +52,15 @@ function ProjectCard({
               <span className="font-display text-2xl" style={{ color: 'var(--mustard)' }}>
                 {t.projects.upcoming}
               </span>
-              <p className="font-hand text-lg" style={{ color: 'var(--cream)' }}>VALU</p>
             </div>
           ) : meta.storeShots ? (
             <motion.div style={{ y }} className="absolute inset-0">
-              <StoreShotSlideshow images={meta.storeShots} />
+              <StoreShotSlideshow
+                images={meta.storeShots}
+                aspectRatio={meta.shotAspect}
+                frameWidth={meta.shotWidth}
+                alt={meta.shotAlt}
+              />
             </motion.div>
           ) : meta.vertical ? (
             <motion.div style={{ y }} className="absolute inset-0">

@@ -6,9 +6,18 @@ import { motion, AnimatePresence } from 'framer-motion'
 interface StoreShotSlideshowProps {
   images: string[]
   intervalMs?: number
+  aspectRatio?: string
+  frameWidth?: string
+  alt?: string
 }
 
-export default function StoreShotSlideshow({ images, intervalMs = 3200 }: StoreShotSlideshowProps) {
+export default function StoreShotSlideshow({
+  images,
+  intervalMs = 3200,
+  aspectRatio = '9 / 16',
+  frameWidth = 'clamp(140px, 30vw, 200px)',
+  alt = 'Monedo store screenshot',
+}: StoreShotSlideshowProps) {
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
@@ -40,15 +49,15 @@ export default function StoreShotSlideshow({ images, intervalMs = 3200 }: StoreS
           <div
             className="relative shrink-0"
             style={{
-              width: 'clamp(140px, 30vw, 200px)',
-              aspectRatio: '9 / 16',
+              width: frameWidth,
+              aspectRatio,
               borderRadius: 18,
               overflow: 'hidden',
               border: '3px solid var(--ink)',
               boxShadow: '0 24px 44px -14px rgba(var(--shadow-c), 0.6)',
             }}
           >
-            <Image src={images[index]} alt="Monedo store screenshot" fill className="object-cover" />
+            <Image src={images[index]} alt={alt} fill className="object-cover" />
           </div>
         </motion.div>
       </AnimatePresence>
