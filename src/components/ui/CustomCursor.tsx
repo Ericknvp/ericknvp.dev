@@ -108,16 +108,16 @@ export default function CustomCursor() {
         className="fixed top-0 left-0 z-[999] pointer-events-none"
         style={{
           x: brushX, y: brushY,
-          width: 34, height: 34,
-          marginLeft: -2.4, marginTop: -2.4,
+          width: 38, height: 38,
+          marginLeft: -2.7, marginTop: -2.7,
           rotate: brushRotate,
-          transformOrigin: '2.4px 2.4px',
+          transformOrigin: '2.7px 2.7px',
           opacity: visible ? 1 : 0,
         }}
         animate={{ scale: pressed ? 0.9 : hovering ? 1.08 : 1 }}
         transition={{ type: 'spring', stiffness: 420, damping: 26 }}
       >
-        <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+        <svg viewBox="0 0 34 34" width="38" height="38" aria-hidden="true">
           {/* handle: ink outline with a cream core, so it reads on paper and on ink */}
           <line x1="16.6" y1="16.6" x2="31" y2="31" stroke="var(--ink)" strokeWidth="5" strokeLinecap="round" />
           <line x1="16.6" y1="16.6" x2="31" y2="31" stroke="var(--cream)" strokeWidth="2.2" strokeLinecap="round" />
