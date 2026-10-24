@@ -37,8 +37,6 @@ type Skill = { name: string; icon: IconType; color: string }
 type Paint = { color: string; shadow: string; tilt: number }
 type Category = { id: string; label: string; paint: Paint; skills: Skill[] }
 
-const BOARD_TILTS = [-1.6, 1.2, -1, 1.8]
-
 const initialCategories: Category[] = [
   {
     id: 'mobile',
@@ -114,15 +112,14 @@ function GripIcon() {
 }
 
 function CategoryCard({
-  category, index, dragging = false, dimmed = false, onToggleFocus,
+  category, dragging = false, dimmed = false, onToggleFocus,
 }: {
   category: Category
-  index: number
   dragging?: boolean
   dimmed?: boolean
   onToggleFocus?: () => void
 }) {
-  const tilt = BOARD_TILTS[index % BOARD_TILTS.length]
+  const tilt = category.paint.tilt
   const scale = dimmed ? 0.97 : dragging ? 1.03 : 1
 
   return (
@@ -157,10 +154,9 @@ function CategoryCard({
 }
 
 function SortableCard({
-  category, index, dimmed, onToggleFocus,
+  category, dimmed, onToggleFocus,
 }: {
   category: Category
-  index: number
   dimmed: boolean
   onToggleFocus: () => void
 }) {
@@ -176,7 +172,7 @@ function SortableCard({
       {...attributes}
       {...listeners}
     >
-      <CategoryCard category={category} index={index} dimmed={dimmed} onToggleFocus={onToggleFocus} />
+      <CategoryCard category={category} dimmed={dimmed} onToggleFocus={onToggleFocus} />
     </div>
   )
 }
@@ -208,7 +204,6 @@ export default function BentoSkills() {
   }
 
   const activeCategory = categories.find(c => c.id === activeId)
-  const activeIndex = categories.findIndex(c => c.id === activeId)
 
   return (
     <section id="skills" className="relative py-28 px-6 overflow-hidden" style={{ background: 'var(--ink)' }}>
@@ -240,7 +235,6 @@ export default function BentoSkills() {
                 >
                   <SortableCard
                     category={cat}
-                    index={i}
                     dimmed={focusedId !== null && focusedId !== cat.id}
                     onToggleFocus={() => setFocusedId(prev => (prev === cat.id ? null : cat.id))}
                   />
@@ -250,7 +244,7 @@ export default function BentoSkills() {
           </SortableContext>
 
           <DragOverlay dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.18,0.67,0.6,1.22)' }}>
-            {activeCategory && <CategoryCard category={activeCategory} index={activeIndex} dragging />}
+            {activeCategory && <CategoryCard category={activeCategory} dragging />}
           </DragOverlay>
         </DndContext>
 
