@@ -46,9 +46,9 @@ export const translations = {
         {
           title: 'MiKarta',
           description: 'Digital menu platform for restaurants in Colombia. One QR code, forever — the owner edits prices, photos, and sold-out dishes from their phone in seconds.',
-          problem: "Restaurants reprint their menu every time a price changes or a dish sells out, so the one in the customer's hands is almost always wrong.",
-          approach: 'I built a self-serve editor where an owner updates prices, photos, and sold-out flags from their phone, and the public QR menu updates live, with orders routed straight to WhatsApp.',
-          result: 'A menu that stays accurate without reprinting anything — 4 restaurants are currently using MiKarta.',
+          problem: "Every price change or sold-out dish means reprinting the menu, so the copy in the customer's hands is almost always wrong.",
+          approach: 'I built an editor where the owner updates prices, photos and sold-out dishes from their phone, the QR menu updates live, and orders land in WhatsApp.',
+          result: 'A menu that stays current without reprinting. Four restaurants use it today.',
         },
         {
           title: 'Monedo',
