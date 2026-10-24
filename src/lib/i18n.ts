@@ -83,7 +83,7 @@ export const translations = {
     },
     footer: {
       repo: 'View this project',
-      copyright: '© 2026 ericknvp.dev — handcrafted in Pereira, Colombia',
+      copyright: 'ericknvp.dev — handcrafted in Pereira, Colombia',
     },
   },
 
@@ -169,7 +169,7 @@ export const translations = {
     },
     footer: {
       repo: 'Ver este proyecto',
-      copyright: '© 2026 ericknvp.dev — Hecho en Pereira, Colombia',
+      copyright: 'ericknvp.dev — Hecho en Pereira, Colombia',
     },
   },
 } satisfies Record<Locale, unknown>
