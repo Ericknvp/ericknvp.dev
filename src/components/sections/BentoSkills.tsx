@@ -34,16 +34,16 @@ import WallTexture from '../ui/WallTexture'
 import TornEdge from '../ui/TornEdge'
 
 type Skill = { name: string; icon: IconType; color: string }
-type Category = { id: string; label: string; skills: Skill[] }
+type Paint = { color: string; shadow: string; tilt: number }
+type Category = { id: string; label: string; paint: Paint; skills: Skill[] }
 
-const BOARD_COLORS = ['var(--mustard)', 'var(--blue)', 'var(--terracotta)', 'var(--mustard-deep)']
-const BOARD_SHADOWS = ['rgba(217,154,34,0.4)', 'rgba(44,95,168,0.4)', 'rgba(193,80,43,0.4)', 'rgba(169,116,14,0.4)']
 const BOARD_TILTS = [-1.6, 1.2, -1, 1.8]
 
 const initialCategories: Category[] = [
   {
     id: 'mobile',
     label: 'Mobile',
+    paint: { color: 'var(--mustard)', shadow: 'rgba(217,154,34,0.4)', tilt: -1.6 },
     skills: [
       { name: 'Flutter',        icon: SiFlutter,       color: '#54C5F8' },
       { name: 'Dart',           icon: SiDart,          color: '#0175C2' },
@@ -54,6 +54,7 @@ const initialCategories: Category[] = [
   {
     id: 'frontend',
     label: 'Frontend',
+    paint: { color: 'var(--blue)', shadow: 'rgba(44,95,168,0.4)', tilt: 1.2 },
     skills: [
       { name: 'HTML',       icon: SiHtml5,       color: '#E34F26' },
       { name: 'CSS',        icon: SiCss,         color: '#1572B6' },
@@ -69,6 +70,7 @@ const initialCategories: Category[] = [
   {
     id: 'backend',
     label: 'Backend',
+    paint: { color: 'var(--terracotta)', shadow: 'rgba(193,80,43,0.4)', tilt: -1 },
     skills: [
       { name: 'Java',    icon: FaJava,    color: '#ED8B00' },
       { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
@@ -83,6 +85,7 @@ const initialCategories: Category[] = [
   {
     id: 'tools',
     label: 'Tools',
+    paint: { color: 'var(--mustard-deep)', shadow: 'rgba(169,116,14,0.4)', tilt: 1.8 },
     skills: [
       { name: 'Git',     icon: SiGit,     color: '#F05032' },
       { name: 'VS Code', icon: VscVscode, color: '#007ACC' },
@@ -126,10 +129,10 @@ function CategoryCard({
     <div
       className="panel p-5 transition-all duration-300"
       style={{
-        background: BOARD_COLORS[index % BOARD_COLORS.length],
+        background: category.paint.color,
         opacity: dimmed ? 0.35 : 1,
         transform: `rotate(${tilt}deg) scale(${scale})`,
-        boxShadow: `0 20px 36px -14px ${BOARD_SHADOWS[index % BOARD_SHADOWS.length]}, 0 4px 10px rgba(var(--shadow-c), 0.22)`,
+        boxShadow: `0 20px 36px -14px ${category.paint.shadow}, 0 4px 10px rgba(var(--shadow-c), 0.22)`,
       }}
     >
       <div className="flex items-center justify-between mb-4">
