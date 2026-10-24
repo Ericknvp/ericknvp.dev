@@ -139,9 +139,9 @@ export const translations = {
         {
           title: 'Monedo',
           description: 'App móvil de finanzas personales con seguimiento de ingresos, gastos, metas de ahorro y estadísticas mensuales. Construida con Flutter y Firebase.',
-          problem: 'La mayoría empieza a llevar sus finanzas en notas o Excel y lo abandona en una semana porque registrar un gasto toma demasiados pasos.',
-          approach: 'Diseñé un flujo mobile-first en Flutter donde agregar una transacción toma un solo toque, las metas de ahorro son visuales en vez de numéricas, y todo sincroniza en tiempo real con Firebase.',
-          result: 'Una app de uso diario donde registrar un gasto toma segundos, con estadísticas mensuales automáticas que convierten los registros en un hábito que vale la pena mantener.',
+          problem: 'La mayoría empieza a registrar sus gastos en notas o Excel y lo abandona en una semana: anotar un gasto toma demasiados pasos.',
+          approach: 'Diseñé un flujo mobile-first en Flutter: registrar un gasto toma un toque, las metas de ahorro son visuales y todo sincroniza con Firebase.',
+          result: 'Registrar un gasto toma segundos y las estadísticas se arman solas, así que usarla se vuelve hábito.',
         },
         {
           title: 'Travelia — Tourism Platform',
