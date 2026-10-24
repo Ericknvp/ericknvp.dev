@@ -20,6 +20,9 @@ export default function CustomCursor() {
   const dotY = useSpring(y, { damping: 30, stiffness: 900, mass: 0.4 })
   const haloX = useSpring(x, { damping: 26, stiffness: 260, mass: 0.55 })
   const haloY = useSpring(y, { damping: 26, stiffness: 260, mass: 0.55 })
+  // Ring: between the dot and the halo, so the outline reads as "right there".
+  const ringX = useSpring(x, { damping: 30, stiffness: 420, mass: 0.45 })
+  const ringY = useSpring(y, { damping: 30, stiffness: 420, mass: 0.45 })
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches
@@ -89,7 +92,7 @@ export default function CustomCursor() {
       {/* Ring — a crisp outline tracking a beat behind the dot */}
       <motion.div
         className="fixed top-0 left-0 z-[998] pointer-events-none rounded-full"
-        style={{ x: haloX, y: haloY, opacity: visible ? 1 : 0, borderStyle: 'solid' }}
+        style={{ x: ringX, y: ringY, opacity: visible ? 1 : 0, borderStyle: 'solid' }}
         animate={{
           width: hovering ? 40 : 26,
           height: hovering ? 40 : 26,
