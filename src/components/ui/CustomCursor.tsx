@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useVelocity, useTransform, AnimatePresence } from 'framer-motion'
 
 type Splat = { id: number; x: number; y: number; color: string }
 
@@ -23,6 +23,21 @@ export default function CustomCursor() {
   // Ring: between the dot and the halo, so the outline reads as "right there".
   const ringX = useSpring(x, { damping: 34, stiffness: 520, mass: 0.4 })
   const ringY = useSpring(y, { damping: 34, stiffness: 520, mass: 0.4 })
+
+  // Wet paint: the smear stretches along the heading of travel and fades
+  // back to a small puddle when the pointer stops.
+  const vx = useVelocity(x)
+  const vy = useVelocity(y)
+  const speed = useSpring(
+    useTransform([vx, vy], ([a, b]) => Math.hypot(a as number, b as number)),
+    { stiffness: 260, damping: 40 }
+  )
+  const smearRotate = useSpring(
+    useTransform([vx, vy], ([a, b]) => (Math.atan2(b as number, a as number) * 180) / Math.PI),
+    { stiffness: 180, damping: 26 }
+  )
+  const smearStretch = useTransform(speed, [0, 2200], [1, 1.9])
+  const smearOpacity = useTransform(speed, [0, 900], [0.12, 0.5])
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches
@@ -69,24 +84,20 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Halo — a soft wet-paint blob that trails loosely behind the pointer */}
+      {/* Wet smear — the paint the brush drags while it moves */}
       <motion.div
-        className="fixed top-0 left-0 z-[997] pointer-events-none rounded-full"
+        className="fixed top-0 left-0 z-[997] pointer-events-none"
         style={{
           x: haloX, y: haloY,
-          opacity: visible ? (hovering ? 0.5 : 0.28) : 0,
+          width: 34, height: 16, marginLeft: -17, marginTop: -8,
+          borderRadius: 999,
           background: hovering ? 'var(--mustard)' : 'var(--terracotta)',
-          filter: 'blur(10px)',
+          filter: 'blur(5px)',
           mixBlendMode: 'multiply',
+          rotate: smearRotate,
+          scaleX: smearStretch,
+          opacity: visible ? smearOpacity : 0,
         }}
-        animate={{
-          width: hovering ? 76 : 44,
-          height: hovering ? 76 : 44,
-          marginLeft: hovering ? -38 : -22,
-          marginTop: hovering ? -38 : -22,
-          scale: pressed ? 0.7 : 1,
-        }}
-        transition={{ type: 'spring', stiffness: 200, damping: 22 }}
       />
 
       {/* Ring — a crisp outline tracking a beat behind the dot */}
