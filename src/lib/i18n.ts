@@ -53,9 +53,9 @@ export const translations = {
         {
           title: 'Monedo',
           description: 'Mobile personal finance app with income/expense tracking, savings goals, and monthly statistics. Built with Flutter and Firebase.',
-          problem: 'Most people start tracking money in a notes app or a spreadsheet, then quit within a week because logging an expense takes too many taps.',
-          approach: 'I designed a mobile-first flow in Flutter where adding a transaction takes one tap, savings goals are visual instead of numeric, and everything syncs live through Firebase.',
-          result: 'A daily-use app where a transaction is logged in seconds, with automatic monthly statistics that turn raw entries into a habit worth keeping.',
+          problem: 'Most people start tracking money in notes or a spreadsheet and quit within a week: logging an expense takes too many taps.',
+          approach: 'I designed a mobile-first Flutter flow: one tap per transaction, visual savings goals, and live Firebase sync.',
+          result: 'Logging an expense takes seconds, and the monthly stats build themselves, so using it becomes a habit.',
         },
         {
           title: 'Travelia — Tourism Platform',
