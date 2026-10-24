@@ -15,14 +15,12 @@ export default function CustomCursor() {
 
   const x = useMotionValue(-100)
   const y = useMotionValue(-100)
-  // Dot: snappy, near-instant. Halo: loose spring, trails behind like wet paint.
-  const dotX = useSpring(x, { damping: 30, stiffness: 900, mass: 0.4 })
-  const dotY = useSpring(y, { damping: 30, stiffness: 900, mass: 0.4 })
-  const haloX = useSpring(x, { damping: 30, stiffness: 340, mass: 0.5 })
-  const haloY = useSpring(y, { damping: 30, stiffness: 340, mass: 0.5 })
-  // Ring: between the dot and the halo, so the outline reads as "right there".
-  const ringX = useSpring(x, { damping: 34, stiffness: 520, mass: 0.4 })
-  const ringY = useSpring(y, { damping: 34, stiffness: 520, mass: 0.4 })
+  // Brush: fast spring, its tip is the true pointer.
+  const brushX = useSpring(x, { damping: 34, stiffness: 520, mass: 0.4 })
+  const brushY = useSpring(y, { damping: 34, stiffness: 520, mass: 0.4 })
+  // Smear: lags a touch so the paint reads as dragged, not teleported.
+  const smearX = useSpring(x, { damping: 30, stiffness: 340, mass: 0.5 })
+  const smearY = useSpring(y, { damping: 30, stiffness: 340, mass: 0.5 })
 
   // Wet paint: the smear stretches along the heading of travel and fades
   // back to a small puddle when the pointer stops.
@@ -38,6 +36,11 @@ export default function CustomCursor() {
   )
   const smearStretch = useTransform(speed, [0, 2200], [1, 1.9])
   const smearOpacity = useTransform(speed, [0, 900], [0.12, 0.5])
+  // A dragged brush leans back against the direction of travel.
+  const brushRotate = useSpring(
+    useTransform(vx, [-1600, 0, 1600], [7, 0, -7]),
+    { stiffness: 240, damping: 30 }
+  )
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches
@@ -88,7 +91,7 @@ export default function CustomCursor() {
       <motion.div
         className="fixed top-0 left-0 z-[997] pointer-events-none"
         style={{
-          x: haloX, y: haloY,
+          x: smearX, y: smearY,
           width: 34, height: 16, marginLeft: -17, marginTop: -8,
           borderRadius: 999,
           background: hovering ? 'var(--mustard)' : 'var(--terracotta)',
@@ -100,35 +103,32 @@ export default function CustomCursor() {
         }}
       />
 
-      {/* Ring — a crisp outline tracking a beat behind the dot */}
+      {/* Brush — the pointer is the loaded tip of a sign painter's brush */}
       <motion.div
-        className="fixed top-0 left-0 z-[998] pointer-events-none rounded-full"
-        style={{ x: ringX, y: ringY, opacity: visible ? 1 : 0, borderStyle: 'solid' }}
-        animate={{
-          width: hovering ? 40 : 26,
-          height: hovering ? 40 : 26,
-          marginLeft: hovering ? -20 : -13,
-          marginTop: hovering ? -20 : -13,
-          borderWidth: hovering ? 2 : 1.5,
-          borderColor: hovering ? 'var(--mustard)' : 'var(--terracotta)',
-          rotate: hovering ? 45 : 0,
-          scale: pressed ? 0.8 : 1,
-        }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      />
-
-      {/* Dot — snaps to the true pointer position */}
-      <motion.div
-        className="fixed top-0 left-0 z-[999] pointer-events-none rounded-full"
+        className="fixed top-0 left-0 z-[999] pointer-events-none"
         style={{
-          x: dotX, y: dotY,
-          width: 7, height: 7, marginLeft: -3.5, marginTop: -3.5,
-          background: 'var(--ink)',
-          opacity: visible ? (hovering ? 0 : 1) : 0,
+          x: brushX, y: brushY,
+          width: 34, height: 34,
+          marginLeft: -2.4, marginTop: -2.4,
+          rotate: brushRotate,
+          transformOrigin: '2.4px 2.4px',
+          opacity: visible ? 1 : 0,
         }}
-        animate={{ scale: pressed ? 0.5 : 1 }}
-        transition={{ duration: 0.15 }}
-      />
+        animate={{ scale: pressed ? 0.9 : 1 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+      >
+        <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+          {/* handle: ink outline with a cream core, so it reads on paper and on ink */}
+          <line x1="16.6" y1="16.6" x2="31" y2="31" stroke="var(--ink)" strokeWidth="5" strokeLinecap="round" />
+          <line x1="16.6" y1="16.6" x2="31" y2="31" stroke="var(--cream)" strokeWidth="2.2" strokeLinecap="round" />
+          {/* ferrule */}
+          <rect x="11" y="11.4" width="7.4" height="6.4" rx="1" transform="rotate(45 14.7 14.6)" fill="var(--mustard)" stroke="var(--ink)" strokeWidth="1.3" />
+          {/* bristles, loaded with terracotta */}
+          <path d="M2.4 2.4 C 8.2 2.8 11.6 6.2 12 12 C 6.2 11.6 2.8 8.2 2.4 2.4 Z" fill="var(--terracotta)" stroke="var(--ink)" strokeWidth="1.4" strokeLinejoin="round" />
+          {/* paint bead at the tip */}
+          <circle cx="2.6" cy="2.6" r="1.7" fill="var(--terracotta-deep)" />
+        </svg>
+      </motion.div>
 
       {/* Click splats — quick ink-drop bursts, painted-sign signature */}
       <AnimatePresence>
