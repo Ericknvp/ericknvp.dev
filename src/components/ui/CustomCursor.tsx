@@ -35,7 +35,7 @@ export default function CustomCursor() {
     { stiffness: 180, damping: 26 }
   )
   const smearStretch = useTransform(speed, [0, 2200], [1, 1.9])
-  const smearOpacity = useTransform(speed, [0, 900], [0.12, 0.5])
+  const smearOpacity = useTransform(speed, [0, 900], [0.16, 0.5])
   // A dragged brush leans back against the direction of travel.
   const brushRotate = useSpring(
     useTransform(vx, [-1600, 0, 1600], [7, 0, -7]),
@@ -95,8 +95,8 @@ export default function CustomCursor() {
           width: 34, height: 16, marginLeft: -17, marginTop: -8,
           borderRadius: 999,
           background: hovering ? 'var(--mustard)' : 'var(--terracotta)',
-          filter: 'blur(5px)',
-          mixBlendMode: 'multiply',
+          filter: 'blur(6px)',
+          mixBlendMode: 'normal',
           rotate: smearRotate,
           scaleX: smearStretch,
           opacity: visible ? smearOpacity : 0,
