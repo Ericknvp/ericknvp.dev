@@ -39,8 +39,8 @@ export default function About() {
                     <span className="font-semibold shrink-0" style={{ color: 'var(--ink)' }}>
                       {t.about.factLabels[key]}
                     </span>
-                    <span className="flex-1 border-b-2 border-dotted" style={{ borderColor: 'rgba(28,19,9,0.35)' }} />
-                    <span className="font-hand text-base shrink-0" style={{ color: 'var(--ink)' }}>
+                    <span className="flex-1 min-w-4 border-b-2 border-dotted" style={{ borderColor: 'rgba(28,19,9,0.35)' }} />
+                    <span className="font-hand text-base min-w-0 text-right break-words" style={{ color: 'var(--ink)' }}>
                       {t.about.facts[key]}
                     </span>
                   </li>
