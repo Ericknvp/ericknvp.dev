@@ -27,7 +27,7 @@ export const translations = {
       facts: {
         Experience: '1+ year building software',
         Location: 'Pereira, Colombia',
-        Focus: 'React · UX/UI Designer · AI/ML Engineer',
+        Focus: ['React', 'UX/UI Designer', 'AI/ML Engineer'],
         Languages: 'ES / EN',
       },
     },
@@ -113,7 +113,7 @@ export const translations = {
       facts: {
         Experience: '+1 año creando software',
         Location: 'Pereira, Colombia',
-        Focus: 'React · UX/UI Designer · AI/ML Engineer',
+        Focus: ['React', 'UX/UI Designer', 'AI/ML Engineer'],
         Languages: 'ES / EN',
       },
     },
