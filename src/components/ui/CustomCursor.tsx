@@ -18,8 +18,8 @@ export default function CustomCursor() {
   // Dot: snappy, near-instant. Halo: loose spring, trails behind like wet paint.
   const dotX = useSpring(x, { damping: 30, stiffness: 900, mass: 0.4 })
   const dotY = useSpring(y, { damping: 30, stiffness: 900, mass: 0.4 })
-  const haloX = useSpring(x, { damping: 20, stiffness: 150, mass: 0.7 })
-  const haloY = useSpring(y, { damping: 20, stiffness: 150, mass: 0.7 })
+  const haloX = useSpring(x, { damping: 26, stiffness: 260, mass: 0.55 })
+  const haloY = useSpring(y, { damping: 26, stiffness: 260, mass: 0.55 })
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches
