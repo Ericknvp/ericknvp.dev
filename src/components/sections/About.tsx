@@ -32,18 +32,33 @@ export default function About() {
               {t.about.card2_title}
             </h3>
             <ul className="space-y-3">
-              {(Object.keys(t.about.facts) as (keyof typeof t.about.facts)[]).map((key) => (
-                <li key={key} className="flex items-baseline gap-2 text-sm">
-                  <span className="font-semibold shrink-0" style={{ color: 'var(--ink)' }}>
-                    {t.about.factLabels[key]}
-                  </span>
-                  <span className="flex-1 border-b-2 border-dotted" style={{ borderColor: 'rgba(28,19,9,0.35)' }} />
-                  <span className="font-hand text-base shrink-0" style={{ color: 'var(--ink)' }}>
-                    {t.about.facts[key]}
-                  </span>
-                </li>
-              ))}
+              {(Object.keys(t.about.facts) as (keyof typeof t.about.facts)[])
+                .filter((key) => key !== 'Focus')
+                .map((key) => (
+                  <li key={key} className="flex items-baseline gap-2 text-sm">
+                    <span className="font-semibold shrink-0" style={{ color: 'var(--ink)' }}>
+                      {t.about.factLabels[key]}
+                    </span>
+                    <span className="flex-1 border-b-2 border-dotted" style={{ borderColor: 'rgba(28,19,9,0.35)' }} />
+                    <span className="font-hand text-base shrink-0" style={{ color: 'var(--ink)' }}>
+                      {t.about.facts[key]}
+                    </span>
+                  </li>
+                ))}
             </ul>
+
+            <div className="mt-5 pt-4 border-t-2 border-dotted" style={{ borderColor: 'rgba(28,19,9,0.35)' }}>
+              <span className="font-semibold text-sm" style={{ color: 'var(--ink)' }}>
+                {t.about.factLabels.Focus}
+              </span>
+              <ul className="flex flex-wrap gap-2 mt-2">
+                {t.about.facts.Focus.map((tag) => (
+                  <li key={tag} className="tag text-xs font-semibold px-2.5 py-1">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </PaintedPanel>
         </div>
       </div>
