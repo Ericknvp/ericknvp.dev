@@ -24,7 +24,7 @@ import type { IconType } from 'react-icons'
 import {
   SiFlutter, SiDart, SiFirebase, SiAndroidstudio,
   SiHtml5, SiCss, SiJavascript, SiTypescript, SiBootstrap, SiTailwindcss, SiReact, SiNextdotjs, SiAngular,
-  SiPython, SiFlask, SiPhp, SiMysql, SiMongodb,
+  SiPython, SiFlask, SiPhp, SiMysql, SiMongodb, SiSpringboot,
   SiGit, SiN8N,
 } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
@@ -71,6 +71,7 @@ const initialCategories: Category[] = [
     label: 'Backend',
     skills: [
       { name: 'Java',    icon: FaJava,    color: '#ED8B00' },
+      { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
       { name: 'Python',  icon: SiPython,  color: '#3776AB' },
       { name: 'Flask',   icon: SiFlask,   color: '#334155' },
       { name: 'PHP',     icon: SiPhp,     color: '#777BB4' },
