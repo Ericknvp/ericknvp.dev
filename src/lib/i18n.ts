@@ -169,7 +169,7 @@ export const translations = {
     },
     footer: {
       repo: 'Ver este proyecto',
-      copyright: '© 2026 ericknvp.dev — pintado a mano en Pereira, Colombia',
+      copyright: '© 2026 ericknvp.dev — Hecho en Pereira, Colombia',
     },
   },
 } satisfies Record<Locale, unknown>
