@@ -24,7 +24,7 @@ import type { IconType } from 'react-icons'
 import {
   SiFlutter, SiDart, SiFirebase, SiAndroidstudio,
   SiHtml5, SiCss, SiJavascript, SiTypescript, SiBootstrap, SiTailwindcss, SiReact, SiNextdotjs, SiAngular,
-  SiPython, SiFlask, SiPhp, SiMysql, SiMongodb, SiSpringboot,
+  SiPython, SiFlask, SiPhp, SiMysql, SiMongodb, SiSpringboot, SiSupabase,
   SiGit, SiN8N,
 } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
@@ -77,6 +77,7 @@ const initialCategories: Category[] = [
       { name: 'PHP',     icon: SiPhp,     color: '#777BB4' },
       { name: 'MySQL',   icon: SiMysql,   color: '#4479A1' },
       { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+      { name: 'Supabase', icon: SiSupabase, color: '#3FCF8E' },
     ],
   },
   {
