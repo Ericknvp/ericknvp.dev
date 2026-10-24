@@ -142,14 +142,15 @@ export default function CustomCursor() {
         {splats.map(s => (
           <motion.div
             key={s.id}
-            className="fixed top-0 left-0 z-[996] pointer-events-none rounded-full"
+            className="fixed top-0 left-0 z-[996] pointer-events-none"
             style={{
               left: s.x, top: s.y,
               background: s.color,
               width: 10, height: 10, marginLeft: -5, marginTop: -5,
+              borderRadius: '46% 54% 58% 42% / 52% 44% 56% 48%',
             }}
-            initial={{ opacity: 0.55, scale: 0.3 }}
-            animate={{ opacity: 0, scale: 5.5 }}
+            initial={{ opacity: 0.6, scale: 0.3, rotate: 0 }}
+            animate={{ opacity: 0, scale: 5.5, rotate: 24 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           />
