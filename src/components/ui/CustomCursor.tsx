@@ -18,8 +18,8 @@ export default function CustomCursor() {
   // Dot: snappy, near-instant. Halo: loose spring, trails behind like wet paint.
   const dotX = useSpring(x, { damping: 30, stiffness: 900, mass: 0.4 })
   const dotY = useSpring(y, { damping: 30, stiffness: 900, mass: 0.4 })
-  const haloX = useSpring(x, { damping: 26, stiffness: 260, mass: 0.55 })
-  const haloY = useSpring(y, { damping: 26, stiffness: 260, mass: 0.55 })
+  const haloX = useSpring(x, { damping: 30, stiffness: 340, mass: 0.5 })
+  const haloY = useSpring(y, { damping: 30, stiffness: 340, mass: 0.5 })
   // Ring: between the dot and the halo, so the outline reads as "right there".
   const ringX = useSpring(x, { damping: 30, stiffness: 420, mass: 0.45 })
   const ringY = useSpring(y, { damping: 30, stiffness: 420, mass: 0.45 })
