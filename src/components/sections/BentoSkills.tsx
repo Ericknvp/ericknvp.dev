@@ -23,7 +23,7 @@ import { CSS } from '@dnd-kit/utilities'
 import type { IconType } from 'react-icons'
 import {
   SiFlutter, SiDart, SiFirebase, SiAndroidstudio,
-  SiHtml5, SiCss, SiJavascript, SiBootstrap, SiTailwindcss, SiReact, SiNextdotjs,
+  SiHtml5, SiCss, SiJavascript, SiTypescript, SiBootstrap, SiTailwindcss, SiReact, SiNextdotjs,
   SiPython, SiFlask, SiPhp, SiMysql, SiMongodb,
   SiGit, SiN8N,
 } from 'react-icons/si'
@@ -58,6 +58,7 @@ const initialCategories: Category[] = [
       { name: 'HTML',       icon: SiHtml5,       color: '#E34F26' },
       { name: 'CSS',        icon: SiCss,         color: '#1572B6' },
       { name: 'JavaScript', icon: SiJavascript,  color: '#F7DF1E' },
+      { name: 'TypeScript', icon: SiTypescript,  color: '#3178C6' },
       { name: 'Bootstrap',  icon: SiBootstrap,   color: '#7952B3' },
       { name: 'Tailwind',   icon: SiTailwindcss, color: '#06B6D4' },
       { name: 'React',      icon: SiReact,       color: '#61DAFB' },
