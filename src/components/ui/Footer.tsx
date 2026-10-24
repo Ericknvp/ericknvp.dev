@@ -3,6 +3,7 @@ import { useLang } from '@/providers/LanguageProvider'
 
 export default function Footer() {
   const { t } = useLang()
+  const year = new Date().getFullYear()
 
   return (
     <footer
@@ -36,7 +37,7 @@ export default function Footer() {
         </a>
       </div>
       <p className="text-xs font-hand opacity-60" style={{ color: 'var(--cream)' }}>
-        {t.footer.copyright}
+        © {year} {t.footer.copyright}
       </p>
     </footer>
   )
