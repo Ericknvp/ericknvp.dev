@@ -132,9 +132,9 @@ export const translations = {
         {
           title: 'MiKarta',
           description: 'Plataforma de menú digital para restaurantes en Colombia. Un solo QR, para siempre — el dueño edita precios, fotos y platos agotados desde el celular en segundos.',
-          problem: 'Los restaurantes reimprimen la carta cada vez que cambia un precio o se agota un plato, así que la que tiene el cliente en la mano casi nunca está al día.',
-          approach: 'Construí un editor de autoservicio donde el dueño actualiza precios, fotos y platos agotados desde el celular, y el menú público con QR se actualiza en vivo, con pedidos que llegan directo a WhatsApp.',
-          result: 'Una carta que se mantiene al día sin reimprimir nada — actualmente 4 restaurantes están utilizando MiKarta.',
+          problem: 'Cada cambio de precio o plato agotado obliga a reimprimir la carta, así que la del cliente casi nunca está al día.',
+          approach: 'Construí un editor donde el dueño actualiza precios, fotos y platos agotados desde el celular, y el menú QR se actualiza en vivo, con pedidos directos a WhatsApp.',
+          result: 'Una carta siempre al día, sin reimprimir nada. Hoy la usan 4 restaurantes.',
         },
         {
           title: 'Monedo',
