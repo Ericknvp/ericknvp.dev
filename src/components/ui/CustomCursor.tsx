@@ -114,7 +114,7 @@ export default function CustomCursor() {
           transformOrigin: '2.4px 2.4px',
           opacity: visible ? 1 : 0,
         }}
-        animate={{ scale: pressed ? 0.9 : 1 }}
+        animate={{ scale: pressed ? 0.9 : hovering ? 1.08 : 1 }}
         transition={{ type: 'spring', stiffness: 420, damping: 26 }}
       >
         <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
@@ -123,10 +123,17 @@ export default function CustomCursor() {
           <line x1="16.6" y1="16.6" x2="31" y2="31" stroke="var(--cream)" strokeWidth="2.2" strokeLinecap="round" />
           {/* ferrule */}
           <rect x="11" y="11.4" width="7.4" height="6.4" rx="1" transform="rotate(45 14.7 14.6)" fill="var(--mustard)" stroke="var(--ink)" strokeWidth="1.3" />
-          {/* bristles, loaded with terracotta */}
-          <path d="M2.4 2.4 C 8.2 2.8 11.6 6.2 12 12 C 6.2 11.6 2.8 8.2 2.4 2.4 Z" fill="var(--terracotta)" stroke="var(--ink)" strokeWidth="1.4" strokeLinejoin="round" />
+          {/* bristles, loaded with terracotta — mustard over anything clickable */}
+          <path
+            d="M2.4 2.4 C 8.2 2.8 11.6 6.2 12 12 C 6.2 11.6 2.8 8.2 2.4 2.4 Z"
+            fill={hovering ? 'var(--mustard)' : 'var(--terracotta)'}
+            stroke="var(--ink)"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+            style={{ transition: 'fill 160ms cubic-bezier(0.23, 1, 0.32, 1)' }}
+          />
           {/* paint bead at the tip */}
-          <circle cx="2.6" cy="2.6" r="1.7" fill="var(--terracotta-deep)" />
+          <circle cx="2.6" cy="2.6" r="1.7" fill={hovering ? 'var(--mustard-deep)' : 'var(--terracotta-deep)'} />
         </svg>
       </motion.div>
 
