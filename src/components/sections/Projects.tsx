@@ -14,7 +14,7 @@ const mikartaShots: Shot[] = [
 ]
 
 const projects = [
-  { slug: 'mikarta', shots: mikartaShots, tech: 'Next.js · Supabase · TypeScript · Tailwind', repo: 'https://github.com/Ericknvp/mikarta', live: 'https://mikarta.co' },
+  { slug: 'mikarta', shots: mikartaShots, tech: 'Next.js · Supabase · TypeScript · Tailwind', live: 'https://mikarta.co' },
   { slug: 'monedo', shots: [1, 2, 3].map(index => ({ src: '/images/monedo/store-' + index + '.png' })), tech: 'Flutter · Dart · Firebase', repo: 'https://github.com/Ericknvp/monedo', live: 'https://monedo-e7849.web.app' },
 ]
 
@@ -70,7 +70,7 @@ export default function Projects() {
               </details>
               <div className="project-links">
                 {project.live && <a href={project.live}>{locale === 'es' ? 'Visitar sitio' : 'Visit site'} ↗</a>}
-                <a href={project.repo}>GitHub ↗</a>
+                {project.repo && <a href={project.repo}>GitHub ↗</a>}
               </div>
             </div>
           </article>
