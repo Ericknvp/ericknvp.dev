@@ -109,3 +109,22 @@ dt { color: var(--signal); margin-bottom: .2rem; }
 @media (max-width: 420px) {
   .form-pair { grid-template-columns: 1fr; }
 }
+
+.neural-field {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 72%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 27%);
+}
+@media (max-width: 700px) {
+  .neural-field {
+    inset: auto -18% 0 auto;
+    width: 112%;
+    height: 66%;
+    opacity: .68;
+    mask-image: linear-gradient(180deg, transparent, #000 40%);
+  }
+}

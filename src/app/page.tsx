@@ -1,6 +1,7 @@
 'use client'
 
 import Avatar from '@/components/ui/Avatar'
+import NeuralField from '@/components/ui/NeuralField'
 import Projects from '@/components/sections/Projects'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
@@ -34,6 +35,7 @@ export default function Home() {
       <main id="inicio">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
+          <NeuralField />
           <div className="shell hero-layout">
             <div className="hero-copy">
               <p className="mono signal">{spanish ? 'Disponible para trabajar' : t.hero.availableTag}</p>
