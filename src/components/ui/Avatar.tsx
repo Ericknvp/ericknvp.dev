@@ -8,26 +8,36 @@ const portrait = '/avatar-erick.png'
 
 function playGlitch(context: AudioContext) {
   const time = context.currentTime
-  const oscillator = context.createOscillator()
+  const duration = .08
+  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate)
+  const samples = buffer.getChannelData(0)
+  const burstSize = Math.max(1, Math.round(context.sampleRate / 7200))
+  let noise = 0
+
+  for (let index = 0; index < samples.length; index++) {
+    if (index % burstSize === 0) noise = Math.round((Math.random() * 2 - 1) * 4) / 4
+    samples[index] = noise
+  }
+
+  const source = context.createBufferSource()
   const gain = context.createGain()
   const filter = context.createBiquadFilter()
 
-  oscillator.type = 'square'
-  oscillator.frequency.setValueAtTime(248, time)
-  oscillator.frequency.setValueAtTime(137, time + .022)
-  oscillator.frequency.setValueAtTime(455, time + .041)
-  oscillator.frequency.setValueAtTime(192, time + .06)
-  filter.type = 'lowpass'
-  filter.frequency.value = 1550
+  source.buffer = buffer
+  filter.type = 'bandpass'
+  filter.frequency.value = 1800
+  filter.Q.value = .6
   gain.gain.setValueAtTime(0, time)
-  gain.gain.linearRampToValueAtTime(.024, time + .004)
-  gain.gain.exponentialRampToValueAtTime(.001, time + .088)
+  gain.gain.linearRampToValueAtTime(.07, time + .003)
+  gain.gain.linearRampToValueAtTime(0, time + .019)
+  gain.gain.setValueAtTime(0, time + .028)
+  gain.gain.linearRampToValueAtTime(.046, time + .031)
+  gain.gain.linearRampToValueAtTime(0, time + .054)
 
-  oscillator.connect(filter).connect(gain).connect(context.destination)
-  oscillator.start(time)
-  oscillator.stop(time + .09)
-  oscillator.onended = () => {
-    oscillator.disconnect()
+  source.connect(filter).connect(gain).connect(context.destination)
+  source.start(time)
+  source.onended = () => {
+    source.disconnect()
     filter.disconnect()
     gain.disconnect()
   }
