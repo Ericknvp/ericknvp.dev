@@ -285,7 +285,7 @@ main { isolation: isolate; position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-name-ink {
-    animation: ink-pass 7s var(--ease-out) 540ms infinite;
+    animation: ink-pass 5s var(--ease-out) 540ms infinite;
     transition: clip-path 240ms var(--ease-out);
   }
   .hero-actions .primary-link span, .github-link svg, .neural-trigger-dot,
@@ -304,8 +304,8 @@ main { isolation: isolate; position: relative; }
 }
 @keyframes ink-pass {
   0% { clip-path: inset(0 100% 0 0); }
-  6%, 11% { clip-path: inset(0); }
-  18%, 100% { clip-path: inset(0 0 0 100%); }
+  8.4%, 15.4% { clip-path: inset(0); }
+  25.2%, 100% { clip-path: inset(0 0 0 100%); }
 }
 
 @media (max-width: 700px) {
