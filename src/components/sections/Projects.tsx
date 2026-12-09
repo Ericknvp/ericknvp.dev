@@ -4,23 +4,38 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { useLang } from '@/providers/LanguageProvider'
 
-const projects = [
-  { slug: 'mikarta', shots: ['/images/mikarta/landing.jpg', '/images/mikarta/editor.jpg', '/images/mikarta/menu.jpg'], tech: 'Next.js · Supabase · TypeScript · Tailwind', repo: 'https://github.com/Ericknvp/mikarta', live: 'https://mikarta.co' },
-  { slug: 'monedo', shots: ['/images/monedo/store-1.png', '/images/monedo/store-2.png', '/images/monedo/store-3.png'], tech: 'Flutter · Dart · Firebase', repo: 'https://github.com/Ericknvp/monedo', live: 'https://monedo-e7849.web.app' },
+type Shot = { src: string; phone?: string; label?: { es: string; en: string } }
+
+const mikartaShots: Shot[] = [
+  { src: '/images/mikarta/menu-web.webp', phone: '/images/mikarta/menu-movil.webp', label: { es: 'Carta digital en escritorio y móvil', en: 'Digital menu on desktop and mobile' } },
+  { src: '/images/mikarta/editor-menu.webp', label: { es: 'Editor de la carta', en: 'Menu editor' } },
+  { src: '/images/mikarta/crear-pedido.webp', label: { es: 'Creación de un pedido', en: 'Creating an order' } },
+  { src: '/images/mikarta/reporte-ventas.webp', label: { es: 'Reporte de ventas', en: 'Sales report' } },
 ]
 
-function Gallery({ shots, title }: { shots: string[]; title: string }) {
+const projects = [
+  { slug: 'mikarta', shots: mikartaShots, tech: 'Next.js · Supabase · TypeScript · Tailwind', repo: 'https://github.com/Ericknvp/mikarta', live: 'https://mikarta.co' },
+  { slug: 'monedo', shots: [1, 2, 3].map(index => ({ src: '/images/monedo/store-' + index + '.png' })), tech: 'Flutter · Dart · Firebase', repo: 'https://github.com/Ericknvp/monedo', live: 'https://monedo-e7849.web.app' },
+]
+
+function Gallery({ shots, title }: { shots: Shot[]; title: string }) {
   const [active, setActive] = useState(0)
   const { locale } = useLang()
+  const shot = shots[active]
   return (
     <>
-      <div className="project-image">
-        <Image key={shots[active]} src={shots[active]} alt={title} fill sizes="(max-width: 800px) 90vw, 55vw" />
+      <div key={shot.src} className={shot.phone ? 'project-image project-image-paired' : 'project-image'}>
+        <Image src={shot.src} alt={shot.label?.[locale] ?? title} fill sizes="(max-width: 800px) 90vw, 55vw" />
+        {shot.phone && (
+          <div className="project-image-phone">
+            <Image src={shot.phone} alt="" fill sizes="(max-width: 800px) 20vw, 12vw" />
+          </div>
+        )}
       </div>
       <div className="gallery-controls" role="group" aria-label={locale === 'es' ? 'Capturas' : 'Screenshots'}>
-        {shots.map((shot, index) => (
-          <button type="button" key={shot} onClick={() => setActive(index)} aria-pressed={active === index}
-            aria-label={locale === 'es' ? 'Captura ' + (index + 1) : 'Screenshot ' + (index + 1)}>
+        {shots.map((item, index) => (
+          <button type="button" key={item.src} onClick={() => setActive(index)} aria-pressed={active === index}
+            aria-label={item.label?.[locale] ?? (locale === 'es' ? 'Captura ' : 'Screenshot ') + (index + 1)}>
             {String(index + 1).padStart(2, '0')}
           </button>
         ))}
