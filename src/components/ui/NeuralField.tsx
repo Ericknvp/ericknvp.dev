@@ -69,6 +69,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       const scale = Math.min(width * 1.2, height) * (.72 - .06 * Math.sin(scroll * .7))
       const centerX = width * (.64 + Math.sin(scroll * 1.4) * .17)
       const centerY = height * (.52 + Math.cos(scroll) * .08)
+      const prominence = 1 + Math.min(scroll, 1) * .27
       ctx.clearRect(0, 0, width, height)
       nodes.forEach(({ position }, index) => {
         const point = projected[index].copy(position).applyEuler(rotation).project(camera)
@@ -86,7 +87,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       ctx.lineWidth = .85
 
       cortex.forEach((fold, index) => {
-        ctx.globalAlpha = index % 3 === 0 ? .45 : .24
+        ctx.globalAlpha = (index % 3 === 0 ? .45 : .24) * prominence
         ctx.beginPath()
         fold.forEach((position, sample) => {
           pen.copy(position).applyEuler(rotation).project(camera)
@@ -107,7 +108,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         const a = projected[from]
         const b = projected[to]
         const activation = Math.max(0, 1 - Math.abs(nodes[from].layer - activeLayer))
-        ctx.globalAlpha = Math.min(1, (from % 7 === 0 ? .48 : .17) + activation * .59)
+        ctx.globalAlpha = Math.min(1, (from % 7 === 0 ? .48 : .17) * prominence + activation * .59)
         ctx.lineWidth = .8 + activation
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
