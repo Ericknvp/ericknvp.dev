@@ -21,7 +21,7 @@ export const translations = {
       title: 'Who I am',
       card1_title: 'Background',
       factLabels: { Experience: 'Experience', Location: 'Location', Focus: 'Focus', Languages: 'Languages' },
-      card1_p1: 'Full Stack Software Developer. Currently in my 6th semester of Software Engineering.',
+      card1_p1: 'Full Stack Software Developer. Currently in my 7th semester of Software Engineering.',
       card1_p2: 'I build web and mobile applications with solid architecture and careful visual design. I bring AI and Data Science into my projects, and I keep sharpening my React skills to build better interfaces.',
       card2_title: 'Quick Facts',
       facts: {
@@ -45,7 +45,7 @@ export const translations = {
       items: [
         {
           title: 'MiKarta',
-          description: 'Digital menu platform for restaurants in Colombia. One QR code, forever — the owner edits prices, photos, and sold-out dishes from their phone in seconds.',
+          description: 'Digital menu platform for restaurants in Colombia. One QR code, forever. The owner edits prices, photos, and sold-out dishes from their phone in seconds.',
           problem: "Every price change or sold-out dish means reprinting the menu, so the copy in the customer's hands is almost always wrong.",
           approach: 'I built an editor where the owner updates prices, photos and sold-out dishes from their phone, the QR menu updates live, and orders land in WhatsApp.',
           result: 'A menu that stays current without reprinting. Four restaurants use it today.',
@@ -56,13 +56,6 @@ export const translations = {
           problem: 'Most people start tracking money in notes or a spreadsheet and quit within a week: logging an expense takes too many taps.',
           approach: 'I designed a mobile-first Flutter flow: one tap per transaction, visual savings goals, and live Firebase sync.',
           result: 'Logging an expense takes seconds, and the monthly stats build themselves, so using it becomes a habit.',
-        },
-        {
-          title: 'Travelia — Tourism Platform',
-          description: 'Tourism web platform with social networking, business profiles, real-time reservations, and audit logging. Stack: Flask, MySQL, MongoDB, HTML/CSS.',
-          problem: 'Small tourism businesses were running reservations through WhatsApp threads and spreadsheets — no visibility, no history, no way to trust what happened.',
-          approach: 'I built a platform on Flask, MySQL and MongoDB that combines a travelers’ social feed, verified business profiles, and real-time booking with full audit logging on every action.',
-          result: 'One system where travelers and businesses meet, with every reservation traceable end-to-end.',
         },
       ],
     },
@@ -83,7 +76,7 @@ export const translations = {
     },
     footer: {
       repo: 'View this project',
-      copyright: 'ericknvp.dev — handcrafted in Pereira, Colombia',
+      copyright: 'ericknvp.dev · Handcrafted in Pereira, Colombia',
     },
   },
 
@@ -106,7 +99,7 @@ export const translations = {
     about: {
       title: 'Quién soy',
       card1_title: 'Historia',
-      card1_p1: 'Desarrollador de software Full Stack. Actualmente cursando el sexto semestre de Ingeniería de Software.',
+      card1_p1: 'Desarrollador de software Full Stack. Actualmente cursando el séptimo semestre de Ingeniería de Software.',
       card1_p2: 'Construyo aplicaciones web y móviles con arquitectura sólida y un diseño visual cuidado. Integro IA y Ciencia de Datos en mis proyectos, y sigo profundizando en React para construir mejores interfaces.',
       card2_title: 'Datos rápidos',
       factLabels: { Experience: 'Experiencia', Location: 'Ubicación', Focus: 'Enfoque', Languages: 'Idiomas' },
@@ -131,7 +124,7 @@ export const translations = {
       items: [
         {
           title: 'MiKarta',
-          description: 'Plataforma de menú digital para restaurantes en Colombia. Un solo QR, para siempre — el dueño edita precios, fotos y platos agotados desde el celular en segundos.',
+          description: 'Plataforma de menú digital para restaurantes en Colombia. Un solo QR, para siempre. El dueño edita precios, fotos y platos agotados desde el celular en segundos.',
           problem: 'Cada cambio de precio o plato agotado obliga a reimprimir la carta, así que la del cliente casi nunca está al día.',
           approach: 'Construí un editor donde el dueño actualiza precios, fotos y platos agotados desde el celular, y el menú QR se actualiza en vivo, con pedidos directos a WhatsApp.',
           result: 'Una carta siempre al día, sin reimprimir nada. Hoy la usan 4 restaurantes.',
@@ -142,13 +135,6 @@ export const translations = {
           problem: 'La mayoría empieza a registrar sus gastos en notas o Excel y lo abandona en una semana: anotar un gasto toma demasiados pasos.',
           approach: 'Diseñé un flujo mobile-first en Flutter: registrar un gasto toma un toque, las metas de ahorro son visuales y todo sincroniza con Firebase.',
           result: 'Registrar un gasto toma segundos y las estadísticas se arman solas, así que usarla se vuelve hábito.',
-        },
-        {
-          title: 'Travelia — Tourism Platform',
-          description: 'Plataforma web de turismo con red social, gestión de negocios, sistema de reservas en tiempo real y auditoría automática. Stack: Flask, MySQL, MongoDB y HTML/CSS.',
-          problem: 'Los negocios turísticos pequeños gestionaban reservas por WhatsApp y hojas de cálculo, sin visibilidad, historial ni forma de confiar en lo que realmente pasó.',
-          approach: 'Construí una plataforma con Flask, MySQL y MongoDB que combina un feed social de viajeros, perfiles de negocio verificados y reservas en tiempo real con auditoría automática de cada acción.',
-          result: 'Un solo sistema donde viajeros y negocios se encuentran, con cada reserva trazable de principio a fin.',
         },
       ],
     },
@@ -169,7 +155,7 @@ export const translations = {
     },
     footer: {
       repo: 'Ver este proyecto',
-      copyright: 'ericknvp.dev — Hecho en Pereira, Colombia',
+      copyright: 'ericknvp.dev · Hecho en Pereira, Colombia',
     },
   },
 } satisfies Record<Locale, unknown>

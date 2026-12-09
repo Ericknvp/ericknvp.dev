@@ -7,7 +7,6 @@ import { useLang } from '@/providers/LanguageProvider'
 const projects = [
   { slug: 'mikarta', shots: ['/images/mikarta/landing.jpg', '/images/mikarta/editor.jpg', '/images/mikarta/menu.jpg'], tech: 'Next.js · Supabase · TypeScript · Tailwind', repo: 'https://github.com/Ericknvp/mikarta', live: 'https://mikarta.co' },
   { slug: 'monedo', shots: ['/images/monedo/store-1.png', '/images/monedo/store-2.png', '/images/monedo/store-3.png'], tech: 'Flutter · Dart · Firebase', repo: 'https://github.com/Ericknvp/monedo', live: 'https://monedo-e7849.web.app' },
-  { slug: 'travelia', video: '/videos/travelia.mp4', tech: 'Python · Flask · MySQL · MongoDB', repo: 'https://github.com/Ericknvp/Travelia' },
 ]
 
 function Gallery({ shots, title }: { shots: string[]; title: string }) {
@@ -16,7 +15,7 @@ function Gallery({ shots, title }: { shots: string[]; title: string }) {
   return (
     <>
       <div className="project-image">
-        <Image src={shots[active]} alt={title} fill sizes="(max-width: 800px) 90vw, 55vw" />
+        <Image key={shots[active]} src={shots[active]} alt={title} fill sizes="(max-width: 800px) 90vw, 55vw" />
       </div>
       <div className="gallery-controls" role="group" aria-label={locale === 'es' ? 'Capturas' : 'Screenshots'}>
         {shots.map((shot, index) => (
@@ -40,10 +39,7 @@ export default function Projects() {
         return (
           <article className={'project project-' + project.slug} key={project.slug}>
             <div className="project-media">
-              {project.shots && <Gallery shots={project.shots} title={copy.title} />}
-              {project.video && (
-                <video controls playsInline preload="metadata" src={project.video} aria-label={copy.title} />
-              )}
+              <Gallery shots={project.shots} title={copy.title} />
             </div>
             <div className="project-copy">
               <h3>{copy.title}</h3>
