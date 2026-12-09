@@ -41,7 +41,10 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
           <div className="shell hero-layout">
-            <h1 id="hero-title">Ericknvp<span aria-hidden="true">.</span></h1>
+            <h1 id="hero-title">
+              <span className="hero-name">Ericknvp<span className="hero-name-ink" aria-hidden="true">Ericknvp</span></span>
+              <span aria-hidden="true">.</span>
+            </h1>
             <div className="hero-copy">
               <p className="hero-role">{t.hero.role}</p>
               <p className="hero-description">{t.hero.desc}</p>

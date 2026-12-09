@@ -23,7 +23,7 @@ a:hover { color: var(--signal); }
 .header-inner, .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-inner { min-height: 4.4rem; }
 .wordmark { font-weight: 800; letter-spacing: -.04em; }
-.wordmark span, .hero h1 span { color: var(--signal); }
+.wordmark span, .hero h1 > span:last-child { color: var(--signal); }
 .header-inner nav, .site-footer div { display: flex; gap: clamp(.65rem, 3vw, 2rem); }
 .header-inner nav { font-size: .86rem; }
 .language { padding: .5rem .65rem; border: 1px solid var(--line); }
@@ -247,6 +247,42 @@ main { isolation: isolate; position: relative; }
   box-shadow: 0 0 0 3px #d2fa7633;
 }
 .neural-trigger:active .neural-trigger-dot { background: var(--signal); }
+
+.hero-name { position: relative; display: inline-block; }
+.hero-name-ink {
+  position: absolute;
+  inset: 0 -.035em -.04em;
+  padding-inline: .035em;
+  color: #0b1007;
+  background: var(--signal);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name-ink {
+    animation: ink-pass 900ms var(--ease-out) 540ms;
+    transition: clip-path 240ms var(--ease-out);
+  }
+  .hero-actions .primary-link span, .github-link svg, .neural-trigger-dot,
+  .avatar::before, .track-panel button { transition: transform 180ms var(--ease-out); }
+  .neural-trigger:active .neural-trigger-dot { transform: scale(.72); }
+  .track-panel button:active { transform: scale(.92); }
+  .gallery-controls button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--ink); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-name:hover .hero-name-ink { clip-path: inset(0); }
+  .hero-actions .primary-link:hover span { transform: translateY(3px); }
+  .github-link:hover svg { transform: rotate(-10deg); }
+  .neural-trigger:hover .neural-trigger-dot { transform: scale(1.22); }
+  .avatar:hover::before { transform: scale(1.035); }
+  .vinyl-button:hover { transform: translateY(-3px); }
+}
+@keyframes ink-pass {
+  0% { clip-path: inset(0 100% 0 0); }
+  45%, 58% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
 
 @media (max-width: 700px) {
   .project-copy, .profile > div, .contact-layout > div { text-shadow: 0 1px 4px var(--ink); }
