@@ -5,7 +5,7 @@ import { FaAws, FaJava } from 'react-icons/fa'
 import { FiBriefcase, FiCrosshair, FiGlobe, FiMapPin } from 'react-icons/fi'
 import {
   SiAndroidstudio, SiAngular, SiBootstrap, SiCss, SiDart, SiFirebase, SiFlask, SiFlutter,
-  SiGit, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiN8N, SiNextdotjs, SiPhp, SiPython,
+  SiGit, SiGithubactions, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiN8N, SiNextdotjs, SiPhp, SiPython,
   SiReact, SiSpringboot, SiSupabase, SiTailwindcss, SiTypescript,
 } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
@@ -41,6 +41,7 @@ const groups: { es: string; en: string; items: [name: string, icon: IconType, co
   ] },
   { es: 'Herramientas', en: 'Tools', items: [
     ['Git', SiGit, '#ff7054'],
+    ['GitHub Actions', SiGithubactions, '#67a8ff'],
     ['VS Code', VscVscode, '#49aff2'],
     ['AWS', FaAws, '#ffad33'],
     ['n8n', SiN8N, '#ff7594'],
@@ -81,7 +82,7 @@ export default function Profile() {
             <div key={group.en}>
               <dt>{group[locale]}</dt>
               <dd>
-                <ul className="skill-list" data-columns={group.items.length === 9 ? 3 : 4}>
+                <ul className="skill-list" data-columns={group.items.length === 9 ? 3 : group.items.length === 5 ? 5 : 4}>
                   {group.items.map(([name, Icon, color]) => (
                     <li key={name}><Icon aria-hidden="true" color={color} /><span>{name}</span></li>
                   ))}

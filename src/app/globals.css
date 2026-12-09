@@ -68,6 +68,7 @@ a:hover { color: var(--signal); }
 .skills dt { margin-bottom: .65rem; }
 .skill-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
 .skill-list[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skill-list[data-columns="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .skill-list li {
   display: grid;
   grid-template-rows: auto 1fr;
