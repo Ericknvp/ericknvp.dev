@@ -5,14 +5,14 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { FaPause, FaPlay } from 'react-icons/fa'
 import { useLang } from '@/providers/LanguageProvider'
 
-type Shot = { src: string; label?: { es: string; en: string } }
+type Shot = { src: string; originalQuality?: boolean; label?: { es: string; en: string } }
 
 const mikartaShots: Shot[] = [
   { src: '/images/mikarta/carta-panel.webp', label: { es: 'Editor de la carta y vista previa', en: 'Menu editor and preview' } },
   { src: '/images/mikarta/inicio-panel.webp', label: { es: 'Inicio del panel del restaurante', en: 'Restaurant dashboard home' } },
   { src: '/images/mikarta/tablero-pedidos.webp', label: { es: 'Tablero de pedidos', en: 'Order board' } },
   { src: '/images/mikarta/reporte-ventas.webp', label: { es: 'Reporte de ventas en tablet', en: 'Sales report on tablet' } },
-]
+].map(shot => ({ ...shot, originalQuality: true }))
 
 const projects = [
   { slug: 'mikarta', shots: mikartaShots, tech: 'Next.js · Supabase · TypeScript · Tailwind', live: 'https://mikarta.co' },
@@ -72,7 +72,8 @@ function Gallery({ shots, title, autoplay }: { shots: Shot[]; title: string; aut
   return (
     <>
       <div ref={preview} className="project-image">
-        <Image key={shot.src} src={shot.src} alt={shot.label?.[locale] ?? title} fill sizes="(max-width: 800px) 90vw, 55vw" />
+        <Image key={shot.src} src={shot.src} alt={shot.label?.[locale] ?? title} fill
+          unoptimized={shot.originalQuality} sizes="(max-width: 800px) 90vw, 55vw" />
       </div>
       <div className="gallery-controls" role="group" aria-label={locale === 'es' ? 'Capturas' : 'Screenshots'}>
         {shots.map((item, index) => (
