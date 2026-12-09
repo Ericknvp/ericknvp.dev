@@ -9,12 +9,29 @@ import Profile from '@/components/sections/Profile'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
 import { FaGithub } from 'react-icons/fa'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 export default function Home() {
   const { t, locale, toggle } = useLang()
   const spanish = locale === 'es'
   const pulseStartedAt = useRef(0)
+  const main = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!main.current) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('in-view')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: .22 })
+
+    main.current.querySelectorAll('.project-media, #profile-title, .skill-list, .contact-layout form').forEach(element => {
+      observer.observe(element)
+    })
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <>
@@ -31,7 +48,7 @@ export default function Home() {
           </button>
         </div>
       </header>
-      <main id="inicio">
+      <main id="inicio" ref={main}>
         <NeuralField pulseStartedAt={pulseStartedAt} />
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />

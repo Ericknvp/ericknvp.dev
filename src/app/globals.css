@@ -343,6 +343,56 @@ main { isolation: isolate; position: relative; }
 .neural-demo-nodes { display: flex; align-items: center; gap: .22rem; color: var(--signal); }
 .neural-demo-nodes i { width: .25rem; height: .25rem; border: 1px solid currentColor; border-radius: 50%; }
 .neural-demo-nodes i:nth-child(even) { transform: translateY(-.18rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-media.in-view, .contact-layout form.in-view { position: relative; }
+  .project-media.in-view::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid var(--signal);
+    pointer-events: none;
+    animation: project-frame 1050ms var(--ease-out) both;
+  }
+  .skill-list.in-view li {
+    animation: skill-arrive 460ms var(--ease-out) both;
+    animation-delay: calc(var(--skill-order, 0) * 42ms);
+  }
+  #profile-title.in-view { animation: skill-arrive 460ms var(--ease-out) both; }
+  .skill-list li:nth-child(2) { --skill-order: 1; }
+  .skill-list li:nth-child(3) { --skill-order: 2; }
+  .skill-list li:nth-child(4) { --skill-order: 3; }
+  .skill-list li:nth-child(5) { --skill-order: 4; }
+  .skill-list li:nth-child(6) { --skill-order: 5; }
+  .skill-list li:nth-child(7) { --skill-order: 6; }
+  .skill-list li:nth-child(8) { --skill-order: 7; }
+  .skill-list li:nth-child(9) { --skill-order: 8; }
+  .contact-layout form.in-view::before {
+    content: '';
+    position: absolute;
+    inset: -.75rem 0 auto;
+    height: 1px;
+    background: var(--signal);
+    transform-origin: left;
+    pointer-events: none;
+    animation: contact-line 1100ms var(--ease-out) both;
+  }
+}
+
+@keyframes project-frame {
+  from { clip-path: inset(0 100% 100% 0); opacity: .9; }
+  55% { clip-path: inset(0); opacity: .8; }
+  to { clip-path: inset(0); opacity: 0; }
+}
+@keyframes skill-arrive {
+  from { transform: translateY(7px); opacity: .68; }
+}
+@keyframes contact-line {
+  from { transform: scaleX(0); opacity: 1; }
+  55% { transform: scaleX(1); opacity: 1; }
+  to { transform: scaleX(1); opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .neural-inference li { transition: border-color 180ms ease, color 180ms ease; }
 }
