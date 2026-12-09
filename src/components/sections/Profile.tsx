@@ -81,9 +81,9 @@ export default function Profile() {
             <div key={group.en}>
               <dt>{group[locale]}</dt>
               <dd>
-                <ul className="skill-list">
+                <ul className="skill-list" data-columns={group.items.length === 9 ? 3 : 4}>
                   {group.items.map(([name, Icon, color]) => (
-                    <li key={name}><Icon aria-hidden="true" color={color} />{name}</li>
+                    <li key={name}><Icon aria-hidden="true" color={color} /><span>{name}</span></li>
                   ))}
                 </ul>
               </dd>
