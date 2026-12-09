@@ -21,13 +21,17 @@ export default function Home() {
     if (!main.current) return
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
+        if (entry.target.classList.contains('section-title-motion')) {
+          entry.target.classList.toggle('in-view', entry.isIntersecting)
+          continue
+        }
         if (!entry.isIntersecting) continue
         entry.target.classList.add('in-view')
         observer.unobserve(entry.target)
       }
     }, { threshold: .22 })
 
-    main.current.querySelectorAll('.project-media, #profile-title, .skill-list, .contact-layout form').forEach(element => {
+    main.current.querySelectorAll('.project-media, .section-title-motion, .skill-list, .contact-layout form').forEach(element => {
       observer.observe(element)
     })
     return () => observer.disconnect()

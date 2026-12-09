@@ -359,7 +359,18 @@ main { isolation: isolate; position: relative; }
     animation: skill-arrive 460ms var(--ease-out) both;
     animation-delay: calc(var(--skill-order, 0) * 42ms);
   }
-  #profile-title.in-view { animation: skill-arrive 460ms var(--ease-out) both; }
+  .section-title-motion > span { position: relative; display: inline-block; }
+  .section-title-motion.in-view > span { animation: section-title-arrive 820ms var(--ease-out) both; }
+  .section-title-motion.in-view > span::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -.15em;
+    height: .055em;
+    background: var(--signal);
+    pointer-events: none;
+    transform-origin: left;
+    animation: section-title-stroke 1150ms var(--ease-out) both;
+  }
   .skill-list li:nth-child(2) { --skill-order: 1; }
   .skill-list li:nth-child(3) { --skill-order: 2; }
   .skill-list li:nth-child(4) { --skill-order: 3; }
@@ -391,6 +402,14 @@ main { isolation: isolate; position: relative; }
 @keyframes contact-line {
   from { transform: scaleX(0); opacity: 1; }
   55% { transform: scaleX(1); opacity: 1; }
+  to { transform: scaleX(1); opacity: 0; }
+}
+@keyframes section-title-arrive {
+  from { transform: translateY(.16em); color: var(--signal); }
+}
+@keyframes section-title-stroke {
+  from { transform: scaleX(0); opacity: 1; }
+  55%, 72% { transform: scaleX(1); opacity: 1; }
   to { transform: scaleX(1); opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {

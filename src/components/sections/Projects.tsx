@@ -97,7 +97,7 @@ export default function Projects() {
   const { t, locale } = useLang()
   return (
     <section className="shell section work" id="projects">
-      <h2>{t.projects.title}</h2>
+      <h2 className="section-title-motion"><span>{t.projects.title}</span></h2>
       {projects.map((project, index) => {
         const copy = t.projects.items[index]
         return (

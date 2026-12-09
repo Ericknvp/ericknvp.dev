@@ -60,7 +60,7 @@ export default function Profile() {
   return (
     <section className="shell section profile" id="about" aria-labelledby="profile-title">
       <div>
-        <h2 id="profile-title">{t.about.title}</h2>
+        <h2 id="profile-title" className="section-title-motion"><span>{t.about.title}</span></h2>
         <p>{t.about.summary}</p>
         <dl className="facts">
           {facts.map(([key, Icon]) => {

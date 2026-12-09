@@ -35,7 +35,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="section shell contact-layout">
         <div>
-          <h2>{t.contact.title}</h2>
+          <h2 className="section-title-motion"><span>{t.contact.title}</span></h2>
           {t.contact.desc && <p>{t.contact.desc}</p>}
           <a className="contact-email" href={'mailto:' + email}>{email} ↗</a>
         </div>
