@@ -1,14 +1,7 @@
 import type { Metadata } from 'next'
-import { Archivo, Permanent_Marker, Kalam } from 'next/font/google'
 import './globals.css'
 import { LanguageProvider } from '@/providers/LanguageProvider'
-import SmoothScroll from '@/providers/SmoothScroll'
-import ScrollTracker from '@/providers/ScrollTracker'
-import CustomCursor from '@/components/ui/CustomCursor'
 
-const body = Archivo({ variable: '--font-body', subsets: ['latin'], weight: ['400', '500', '600', '700'] })
-const display = Permanent_Marker({ variable: '--font-display', subsets: ['latin'], weight: '400' })
-const hand = Kalam({ variable: '--font-hand', subsets: ['latin'], weight: ['400', '700'] })
 
 export const metadata: Metadata = {
   title: 'Ericknvp - Full Stack Developer',
@@ -32,19 +25,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${body.variable} ${display.variable} ${hand.variable} h-full antialiased`}
-    >
-      <body className="min-h-full">
-        <LanguageProvider>
-          <SmoothScroll>
-            <ScrollTracker />
-            <CustomCursor />
-            <div className="grain-overlay" aria-hidden="true" />
-            {children}
-          </SmoothScroll>
-        </LanguageProvider>
+    <html lang="es">
+      <body>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   )
