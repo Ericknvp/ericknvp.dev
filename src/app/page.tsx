@@ -2,6 +2,7 @@
 
 import Avatar from '@/components/ui/Avatar'
 import NeuralField from '@/components/ui/NeuralField'
+import NeuralDemo from '@/components/ui/NeuralDemo'
 import MusicPlayer from '@/components/ui/MusicPlayer'
 import Projects from '@/components/sections/Projects'
 import Contact from '@/components/sections/Contact'
@@ -52,13 +53,10 @@ export default function Home() {
                 <a className="primary-link" href="#projects">{t.hero.cta_projects} <span aria-hidden="true">↓</span></a>
                 <a className="github-link" href="https://github.com/Ericknvp"><FaGithub aria-hidden="true" /> GitHub</a>
               </div>
-              <button className="neural-trigger mono" type="button" onClick={() => {
+              <NeuralDemo spanish={spanish} onRun={() => {
                 pulseStartedAt.current = performance.now()
                 window.dispatchEvent(new Event('portfolio-neural-pulse'))
-              }}>
-                <span className="neural-trigger-dot" aria-hidden="true" />
-                {spanish ? 'Activar red neuronal' : 'Activate neural network'}
-              </button>
+              }} />
             </div>
             <figure className="portrait">
               <Avatar label={spanish ? 'Retrato de Erick en ASCII' : 'Erick’s ASCII portrait'} />

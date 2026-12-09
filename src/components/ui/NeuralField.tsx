@@ -115,14 +115,19 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       })
 
       const elapsed = (performance.now() - pulseStartedAt.current) / 1000
-      const activeLayer = pulseStartedAt.current && elapsed < 2.2
-        ? motion.matches ? 3 : elapsed * 3.6 - .5
-        : -10
+      const pulsing = pulseStartedAt.current > 0 && elapsed < 2.2
+      const activeLayer = Math.max(0, Math.min(layerSizes.length - 1, (elapsed - .25) * 3.75))
+
+      function activationFor(layer: number) {
+        if (!pulsing) return 0
+        if (motion.matches) return .65
+        return Math.max(0, 1 - Math.abs(layer - activeLayer))
+      }
 
       for (const { from, to } of connections) {
         const a = projected[from]
         const b = projected[to]
-        const activation = Math.max(0, 1 - Math.abs(nodes[from].layer - activeLayer))
+        const activation = activationFor(nodes[from].layer)
         ctx.globalAlpha = Math.min(1, (from % 7 === 0 ? .48 : .17) * prominence + activation * .59)
         ctx.lineWidth = .8 + activation
         ctx.beginPath()
@@ -135,10 +140,13 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       projected.forEach((point, index) => {
         const lead = index % 6 === 0
         const depth = .5 + Math.min(.5, Math.max(0, (.985 - point.z) * 24))
-        const activation = Math.max(0, 1 - Math.abs(nodes[index].layer - activeLayer))
+        const layer = nodes[index].layer
+        const activation = activationFor(layer)
+        const endpoint = layer === 0 || layer === layerSizes.length - 1
+        ctx.fillStyle = endpoint ? (layer === 0 ? '#a4d4bb' : '#efffb1') : '#c7f68c'
         ctx.globalAlpha = Math.min(1, (lead ? depth : depth * .55) + activation)
         ctx.beginPath()
-        ctx.arc(point.x, point.y, (lead ? 2.25 : 1.05) + activation * 2, 0, Math.PI * 2)
+        ctx.arc(point.x, point.y, (endpoint ? 2.5 : lead ? 2.25 : 1.05) + activation * 2, 0, Math.PI * 2)
         ctx.fill()
         if (lead) {
           ctx.globalAlpha = depth * .23
