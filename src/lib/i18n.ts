@@ -21,8 +21,7 @@ export const translations = {
       title: 'Who I am',
       card1_title: 'Background',
       factLabels: { Experience: 'Experience', Location: 'Location', Focus: 'Focus', Languages: 'Languages' },
-      card1_p1: 'Full Stack Software Developer. Currently in my 7th semester of Software Engineering.',
-      card1_p2: 'I build web and mobile applications with solid architecture and careful visual design. I bring AI and Data Science into my projects, and I keep sharpening my React skills to build better interfaces.',
+      summary: 'I build web and mobile apps with a focus on software architecture, visual design, AI and data science. I’m in my seventh semester of Software Engineering.',
       card2_title: 'Quick Facts',
       facts: {
         Experience: '1+ year building software',
@@ -99,8 +98,7 @@ export const translations = {
     about: {
       title: 'Quién soy',
       card1_title: 'Historia',
-      card1_p1: 'Desarrollador de software Full Stack. Actualmente cursando el séptimo semestre de Ingeniería de Software.',
-      card1_p2: 'Construyo aplicaciones web y móviles con arquitectura sólida y un diseño visual cuidado. Integro IA y Ciencia de Datos en mis proyectos, y sigo profundizando en React para construir mejores interfaces.',
+      summary: 'Desarrollo aplicaciones web y móviles con foco en arquitectura, diseño visual, IA y ciencia de datos. Curso séptimo semestre de Ingeniería de Software.',
       card2_title: 'Datos rápidos',
       factLabels: { Experience: 'Experiencia', Location: 'Ubicación', Focus: 'Enfoque', Languages: 'Idiomas' },
       facts: {

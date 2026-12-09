@@ -5,17 +5,11 @@ import NeuralField from '@/components/ui/NeuralField'
 import NeuralDemo from '@/components/ui/NeuralDemo'
 import MusicPlayer from '@/components/ui/MusicPlayer'
 import Projects from '@/components/sections/Projects'
+import Profile from '@/components/sections/Profile'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
 import { FaGithub } from 'react-icons/fa'
 import { useRef } from 'react'
-
-const skills = {
-  Mobile: 'Flutter · Dart · Firebase · Android Studio',
-  Frontend: 'HTML · CSS · JavaScript · TypeScript · Bootstrap · Tailwind · React · Next.js · Angular',
-  Backend: 'Java · Spring Boot · Python · Flask · PHP · MySQL · MongoDB · Supabase',
-  Tools: 'Git · VS Code · AWS · n8n',
-}
 
 export default function Home() {
   const { t, locale, toggle } = useLang()
@@ -65,29 +59,7 @@ export default function Home() {
           </div>
         </section>
         <Projects />
-        <section className="shell section profile" id="about">
-          <div>
-            <h2>{t.about.title}</h2>
-            <p>{t.about.card1_p1}</p>
-            <p>{t.about.card1_p2}</p>
-            <dl className="facts">
-              {Object.entries(t.about.facts).map(([key, value]) => (
-                <div key={key}>
-                  <dt>{t.about.factLabels[key as keyof typeof t.about.factLabels]}</dt>
-                  <dd>{Array.isArray(value) ? value.join(' · ') : value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div id="skills">
-            <h3>{t.skills.title}</h3>
-            <dl className="skills">
-              {Object.entries(skills).map(([key, value]) => (
-                <div key={key}><dt>{spanish && key === 'Tools' ? 'Herramientas' : spanish && key === 'Mobile' ? 'Móvil' : key}</dt><dd>{value}</dd></div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <Profile />
         <Contact />
       </main>
       <footer className="shell site-footer">

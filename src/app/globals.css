@@ -54,11 +54,18 @@ a:hover { color: var(--signal); }
 .portrait figcaption span + span { color: var(--signal); }
 .section { padding-block: clamp(3.5rem, 8vw, 8rem); }
 .section h2 { font-size: clamp(2.65rem, 6.2vw, 6.5rem); line-height: .95; letter-spacing: -.075em; font-weight: 750; margin-bottom: 2rem; }
-.profile { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 8vw, 8rem); border-top: 1px solid var(--line); }
-.profile p { max-width: 54ch; margin-bottom: 1rem; color: var(--muted); }
-.profile h3 { font-size: 1.75rem; margin-bottom: 1rem; }
-.facts, .skills { margin-top: 1.5rem; }
-.facts div, .skills div { padding: .85rem 0; border-top: 1px solid var(--line); }
+.profile { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 7vw, 7rem); border-top: 1px solid var(--line); }
+.profile p { max-width: 42ch; margin-bottom: 1.5rem; color: var(--muted); }
+.profile h3 { font-size: 1.75rem; font-weight: 650; margin-bottom: .9rem; }
+.facts { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 1.1rem; }
+.facts div, .skills div { padding-block: .75rem; border-top: 1px solid var(--line); }
+.facts dt { display: flex; align-items: center; gap: .45rem; }
+.facts dt svg { width: 1rem; height: 1rem; flex: none; }
+.facts dd { font-size: .9rem; line-height: 1.4; }
+.skills div { display: grid; grid-template-columns: minmax(6rem, 20%) minmax(0, 1fr); align-items: baseline; gap: .5rem; }
+.skill-list { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; }
+.skill-list li { display: inline-flex; align-items: center; gap: .38rem; white-space: nowrap; font-size: .88rem; }
+.skill-list svg { flex: none; width: 1.12rem; height: 1.12rem; }
 dt { color: var(--signal); margin-bottom: .2rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--muted); flex-wrap: wrap; font-size: .875rem; }
 
@@ -66,6 +73,7 @@ dt { color: var(--signal); margin-bottom: .2rem; }
   .hero-layout { grid-template-columns: 1fr; gap: 2.5rem; }
   .portrait { justify-self: end; width: min(100%, 220px); }
   .profile { grid-template-columns: 1fr; }
+  .skills div { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
   .header-inner { flex-wrap: wrap; padding-block: .65rem; }
