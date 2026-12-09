@@ -19,6 +19,8 @@ const edges = nodes.flatMap(({ layer, position }, from) =>
     .map(({ to }) => ({ from, to })),
 )
 
+const mobileEdges = edges.filter((edge, index) => index === 0 || edge.from !== edges[index - 1].from)
+
 // Two folded hemispheres frame the layers through which the signal travels.
 const cortex = [-1, 1].flatMap(side =>
   Array.from({ length: 11 }, (_, fold) =>
@@ -66,9 +68,11 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
 
     function draw() {
       if (!ctx) return
-      const scale = Math.min(width * 1.2, height) * (.72 - .06 * Math.sin(scroll * .7))
-      const centerX = width * (.64 + Math.sin(scroll * 1.4) * .17)
-      const centerY = height * (.52 + Math.cos(scroll) * .08)
+      const compact = width <= 700
+      const connections = compact ? mobileEdges : edges
+      const scale = Math.min(width * 1.2, height) * ((compact ? .49 : .72) - .06 * Math.sin(scroll * .7))
+      const centerX = width * (.64 + Math.sin(scroll * 1.4) * (compact ? .09 : .17))
+      const centerY = height * ((compact ? .62 : .52) + Math.cos(scroll) * .08)
       const prominence = 1 + Math.min(scroll, 1) * .27
       ctx.clearRect(0, 0, width, height)
       nodes.forEach(({ position }, index) => {
@@ -87,6 +91,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       ctx.lineWidth = .85
 
       cortex.forEach((fold, index) => {
+        if (compact && index % 11 % 2 === 1) return
         ctx.globalAlpha = (index % 3 === 0 ? .45 : .24) * prominence
         ctx.beginPath()
         fold.forEach((position, sample) => {
@@ -104,7 +109,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         ? motion.matches ? 3 : elapsed * 3.6 - .5
         : -10
 
-      for (const { from, to } of edges) {
+      for (const { from, to } of connections) {
         const a = projected[from]
         const b = projected[to]
         const activation = Math.max(0, 1 - Math.abs(nodes[from].layer - activeLayer))
@@ -135,8 +140,8 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       ctx.globalAlpha = 1
 
       ctx.fillStyle = '#ebffbc'
-      for (let index = 0; index < edges.length; index += 17) {
-        const edge = edges[index]
+      for (let index = 0; index < connections.length; index += 17) {
+        const edge = connections[index]
         const a = projected[edge.from]
         const b = projected[edge.to]
         const progress = (phase * .55 + index * .113) % 1
