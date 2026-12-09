@@ -86,12 +86,11 @@ dt { color: var(--signal); margin-bottom: .2rem; }
 .project-media { min-width: 0; background: var(--panel); border: 1px solid var(--line); }
 .project-image { aspect-ratio: 16 / 10; position: relative; }
 .project-image img { object-fit: contain; }
-.project-image-paired > img { object-position: left center; padding: 4% 17% 4% 2%; }
-.project-image-phone { position: absolute; inset: 11% 7% 7% auto; width: 22%; }
 .project-monedo .project-image { background: #232820; }
 .gallery-controls { display: flex; border-top: 1px solid var(--line); }
 .gallery-controls button { min-width: 3.2rem; padding: .6rem; border-right: 1px solid var(--line); font: .8rem ui-monospace, monospace; }
 .gallery-controls button:hover, .gallery-controls [aria-pressed="true"] { background: var(--signal); color: var(--ink); }
+.gallery-controls .gallery-playback { display: grid; place-items: center; margin-inline-start: auto; min-height: 2.75rem; border-right: 0; border-left: 1px solid var(--line); }
 .project-copy h3 { font-size: clamp(1.9rem, 4vw, 4rem); line-height: 1; font-weight: 750; letter-spacing: -.065em; }
 .project-copy p { margin-top: 1rem; color: var(--muted); }
 .project-copy .project-tech { color: var(--signal); }

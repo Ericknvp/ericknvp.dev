@@ -1,16 +1,17 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { FaPause, FaPlay } from 'react-icons/fa'
 import { useLang } from '@/providers/LanguageProvider'
 
-type Shot = { src: string; phone?: string; label?: { es: string; en: string } }
+type Shot = { src: string; label?: { es: string; en: string } }
 
 const mikartaShots: Shot[] = [
-  { src: '/images/mikarta/menu-web.webp', phone: '/images/mikarta/menu-movil.webp', label: { es: 'Carta digital en escritorio y móvil', en: 'Digital menu on desktop and mobile' } },
-  { src: '/images/mikarta/editor-menu.webp', label: { es: 'Editor de la carta', en: 'Menu editor' } },
-  { src: '/images/mikarta/crear-pedido.webp', label: { es: 'Creación de un pedido', en: 'Creating an order' } },
-  { src: '/images/mikarta/reporte-ventas.webp', label: { es: 'Reporte de ventas', en: 'Sales report' } },
+  { src: '/images/mikarta/carta-panel.webp', label: { es: 'Editor de la carta y vista previa', en: 'Menu editor and preview' } },
+  { src: '/images/mikarta/inicio-panel.webp', label: { es: 'Inicio del panel del restaurante', en: 'Restaurant dashboard home' } },
+  { src: '/images/mikarta/tablero-pedidos.webp', label: { es: 'Tablero de pedidos', en: 'Order board' } },
+  { src: '/images/mikarta/reporte-ventas.webp', label: { es: 'Reporte de ventas en tablet', en: 'Sales report on tablet' } },
 ]
 
 const projects = [
@@ -18,19 +19,60 @@ const projects = [
   { slug: 'monedo', shots: [1, 2, 3].map(index => ({ src: '/images/monedo/store-' + index + '.png' })), tech: 'Flutter · Dart · Firebase', repo: 'https://github.com/Ericknvp/monedo', live: 'https://monedo-e7849.web.app' },
 ]
 
-function Gallery({ shots, title }: { shots: Shot[]; title: string }) {
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+
+function subscribeToMotion(listener: () => void) {
+  const preference = window.matchMedia(reducedMotionQuery)
+  preference.addEventListener('change', listener)
+  return () => preference.removeEventListener('change', listener)
+}
+
+function Gallery({ shots, title, autoplay }: { shots: Shot[]; title: string; autoplay: boolean }) {
   const [active, setActive] = useState(0)
+  const [playback, setPlayback] = useState<boolean | null>(null)
+  const preview = useRef<HTMLDivElement>(null)
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => true,
+  )
+  const playing = autoplay && (playback ?? !reducedMotion)
   const { locale } = useLang()
   const shot = shots[active]
+  const rotationLabel = locale === 'es'
+    ? (playing ? 'Pausar rotación' : 'Reanudar rotación')
+    : (playing ? 'Pause rotation' : 'Resume rotation')
+
+  useEffect(() => {
+    const element = preview.current
+    if (!playing || !element) return
+
+    let visible = false
+    let timer: number | undefined
+    function syncTimer() {
+      window.clearTimeout(timer)
+      if (visible && !document.hidden) {
+        timer = window.setTimeout(() => setActive((active + 1) % shots.length), 5500)
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      syncTimer()
+    }, { threshold: .35 })
+    observer.observe(element)
+    document.addEventListener('visibilitychange', syncTimer)
+    return () => {
+      window.clearTimeout(timer)
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', syncTimer)
+    }
+  }, [active, playing, shots.length])
+
   return (
     <>
-      <div key={shot.src} className={shot.phone ? 'project-image project-image-paired' : 'project-image'}>
-        <Image src={shot.src} alt={shot.label?.[locale] ?? title} fill sizes="(max-width: 800px) 90vw, 55vw" />
-        {shot.phone && (
-          <div className="project-image-phone">
-            <Image src={shot.phone} alt="" fill sizes="(max-width: 800px) 20vw, 12vw" />
-          </div>
-        )}
+      <div ref={preview} className="project-image">
+        <Image key={shot.src} src={shot.src} alt={shot.label?.[locale] ?? title} fill sizes="(max-width: 800px) 90vw, 55vw" />
       </div>
       <div className="gallery-controls" role="group" aria-label={locale === 'es' ? 'Capturas' : 'Screenshots'}>
         {shots.map((item, index) => (
@@ -39,6 +81,12 @@ function Gallery({ shots, title }: { shots: Shot[]; title: string }) {
             {String(index + 1).padStart(2, '0')}
           </button>
         ))}
+        {autoplay && (
+          <button type="button" className="gallery-playback" aria-label={rotationLabel} title={rotationLabel}
+            onClick={() => setPlayback(!playing)}>
+            {playing ? <FaPause aria-hidden="true" /> : <FaPlay aria-hidden="true" />}
+          </button>
+        )}
       </div>
     </>
   )
@@ -54,7 +102,7 @@ export default function Projects() {
         return (
           <article className={'project project-' + project.slug} key={project.slug}>
             <div className="project-media">
-              <Gallery shots={project.shots} title={copy.title} />
+              <Gallery shots={project.shots} title={copy.title} autoplay={project.slug === 'mikarta'} />
             </div>
             <div className="project-copy">
               <h3>{copy.title}</h3>
