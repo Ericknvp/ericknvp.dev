@@ -21,7 +21,7 @@ export default function Avatar({ label }: { label: string }) {
       onBlur={() => setSelected(false)}
       onClick={() => setSelected(value => !value)}
     >
-      <Image src={portrait} alt="" fill sizes="(max-width: 700px) 220px, 320px" className="object-cover" preload />
+      <Image src={portrait} alt="" fill sizes="(max-width: 420px) 82vw, (max-width: 700px) 340px, 390px" className="object-cover" preload />
       <AsciiReveal src={portrait} width={320} height={320} active={hovered || selected} />
     </button>
   )

@@ -2,9 +2,12 @@
 
 import Avatar from '@/components/ui/Avatar'
 import NeuralField from '@/components/ui/NeuralField'
+import MusicPlayer from '@/components/ui/MusicPlayer'
 import Projects from '@/components/sections/Projects'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
+import { FaGithub } from 'react-icons/fa'
+import { useRef } from 'react'
 
 const skills = {
   Mobile: 'Flutter · Dart · Firebase · Android Studio',
@@ -16,6 +19,7 @@ const skills = {
 export default function Home() {
   const { t, locale, toggle } = useLang()
   const spanish = locale === 'es'
+  const pulseStartedAt = useRef(0)
 
   return (
     <>
@@ -33,19 +37,25 @@ export default function Home() {
         </div>
       </header>
       <main id="inicio">
+        <NeuralField pulseStartedAt={pulseStartedAt} />
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
-          <NeuralField />
           <div className="shell hero-layout">
+            <h1 id="hero-title">Ericknvp<span aria-hidden="true">.</span></h1>
             <div className="hero-copy">
-              <p className="mono signal">{spanish ? 'Disponible para trabajar' : t.hero.availableTag}</p>
-              <h1 id="hero-title">Erick<span>.</span></h1>
               <p className="hero-role">{t.hero.role}</p>
               <p className="hero-description">{t.hero.desc}</p>
               <div className="hero-actions">
                 <a className="primary-link" href="#projects">{t.hero.cta_projects} <span aria-hidden="true">↓</span></a>
-                <a href="https://github.com/Ericknvp">GitHub <span aria-hidden="true">↗</span></a>
+                <a className="github-link" href="https://github.com/Ericknvp"><FaGithub aria-hidden="true" /> GitHub</a>
               </div>
+              <button className="neural-trigger mono" type="button" onClick={() => {
+                pulseStartedAt.current = performance.now()
+                window.dispatchEvent(new Event('portfolio-neural-pulse'))
+              }}>
+                <span className="neural-trigger-dot" aria-hidden="true" />
+                {spanish ? 'Activar red neuronal' : 'Activate neural network'}
+              </button>
             </div>
             <figure className="portrait">
               <Avatar label={spanish ? 'Retrato de Erick en ASCII' : 'Erick’s ASCII portrait'} />
@@ -83,6 +93,7 @@ export default function Home() {
         <small>© {new Date().getFullYear()} {t.footer.copyright}</small>
         <div><a href="https://github.com/Ericknvp/ericknvp.dev">{t.footer.repo} ↗</a><a href="https://instagram.com/ericknvp">Instagram ↗</a></div>
       </footer>
+      <MusicPlayer spanish={spanish} />
     </>
   )
 }

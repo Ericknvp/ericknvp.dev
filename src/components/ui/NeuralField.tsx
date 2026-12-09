@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import { Euler, PerspectiveCamera, Vector3 } from 'three'
 
 const layerSizes = [9, 18, 30, 38, 30, 18, 9]
@@ -19,12 +19,30 @@ const edges = nodes.flatMap(({ layer, position }, from) =>
     .map(({ to }) => ({ from, to })),
 )
 
-export default function NeuralField() {
+// Two folded hemispheres frame the layers through which the signal travels.
+const cortex = [-1, 1].flatMap(side =>
+  Array.from({ length: 11 }, (_, fold) =>
+    Array.from({ length: 49 }, (_, sample) => {
+      const angle = sample / 48 * Math.PI * 2
+      const latitude = (fold + 1) / 12 * Math.PI
+      const radius = Math.sin(latitude)
+      const crease = 1 + .095 * Math.sin(angle * 9 + latitude * 8)
+        + .055 * Math.sin(angle * 16 - latitude * 11)
+      return new Vector3(
+        side * (.92 + Math.cos(latitude) * .83),
+        .28 + Math.sin(angle) * radius * crease * (Math.sin(angle) > 0 ? 1.52 : 1.05),
+        Math.cos(angle) * radius * crease * 1.45,
+      )
+    }),
+  ),
+)
+
+export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObject<number> }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = ref.current
-    const hero = canvas?.closest('.hero')
+    const hero = canvas?.closest('main')
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx || !hero) return
 
@@ -34,40 +52,84 @@ export default function NeuralField() {
     camera.updateMatrixWorld()
     const rotation = new Euler(.25, -.34, -.34)
     const projected = nodes.map(() => new Vector3())
+    const pen = new Vector3()
     let width = 1
     let height = 1
     let targetX = 0
     let targetY = 0
     let phase = 0
+    let scroll = 0
+    let targetScroll = 0
     let previousTime = 0
     let frame = 0
     let visible = true
 
     function draw() {
       if (!ctx) return
-      const scale = Math.min(width, height) * .5
+      const scale = Math.min(width * 1.2, height) * (.72 - .06 * Math.sin(scroll * .7))
+      const centerX = width * (.64 + Math.sin(scroll * 1.4) * .17)
+      const centerY = height * (.52 + Math.cos(scroll) * .08)
       ctx.clearRect(0, 0, width, height)
       nodes.forEach(({ position }, index) => {
         const point = projected[index].copy(position).applyEuler(rotation).project(camera)
-        point.x = width / 2 + point.x * scale
-        point.y = height / 2 - point.y * scale
+        point.x = centerX + point.x * scale
+        point.y = centerY - point.y * scale
       })
 
       ctx.lineWidth = .8
-      ctx.strokeStyle = 'rgba(190, 238, 132, .25)'
-      ctx.beginPath()
+      const filament = ctx.createLinearGradient(centerX - scale, centerY + scale * .5, centerX + scale, centerY - scale * .5)
+      filament.addColorStop(0, '#304d3d')
+      filament.addColorStop(.5, '#b0e780')
+      filament.addColorStop(.72, '#f0ffbb')
+      filament.addColorStop(1, '#426c54')
+      ctx.strokeStyle = filament
+      ctx.lineWidth = .85
+
+      cortex.forEach((fold, index) => {
+        ctx.globalAlpha = index % 3 === 0 ? .45 : .24
+        ctx.beginPath()
+        fold.forEach((position, sample) => {
+          pen.copy(position).applyEuler(rotation).project(camera)
+          const x = centerX + pen.x * scale
+          const y = centerY - pen.y * scale
+          if (sample === 0) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
+        })
+        ctx.stroke()
+      })
+
+      const elapsed = (performance.now() - pulseStartedAt.current) / 1000
+      const activeLayer = pulseStartedAt.current && elapsed < 2.2
+        ? motion.matches ? 3 : elapsed * 3.6 - .5
+        : -10
+
       for (const { from, to } of edges) {
-        ctx.moveTo(projected[from].x, projected[from].y)
-        ctx.lineTo(projected[to].x, projected[to].y)
+        const a = projected[from]
+        const b = projected[to]
+        const activation = Math.max(0, 1 - Math.abs(nodes[from].layer - activeLayer))
+        ctx.globalAlpha = Math.min(1, (from % 7 === 0 ? .48 : .17) + activation * .59)
+        ctx.lineWidth = .8 + activation
+        ctx.beginPath()
+        ctx.moveTo(a.x, a.y)
+        ctx.bezierCurveTo((a.x + b.x) / 2, a.y, (a.x + b.x) / 2, b.y, b.x, b.y)
+        ctx.stroke()
       }
-      ctx.stroke()
 
       ctx.fillStyle = '#c7f68c'
       projected.forEach((point, index) => {
-        ctx.globalAlpha = index % 6 === 0 ? .95 : .5
+        const lead = index % 6 === 0
+        const depth = .5 + Math.min(.5, Math.max(0, (.985 - point.z) * 24))
+        const activation = Math.max(0, 1 - Math.abs(nodes[index].layer - activeLayer))
+        ctx.globalAlpha = Math.min(1, (lead ? depth : depth * .55) + activation)
         ctx.beginPath()
-        ctx.arc(point.x, point.y, index % 6 === 0 ? 2 : 1.15, 0, Math.PI * 2)
+        ctx.arc(point.x, point.y, (lead ? 2.25 : 1.05) + activation * 2, 0, Math.PI * 2)
         ctx.fill()
+        if (lead) {
+          ctx.globalAlpha = depth * .23
+          ctx.beginPath()
+          ctx.arc(point.x, point.y, 5, 0, Math.PI * 2)
+          ctx.stroke()
+        }
       })
       ctx.globalAlpha = 1
 
@@ -79,7 +141,9 @@ export default function NeuralField() {
         const progress = (phase * .55 + index * .113) % 1
         ctx.globalAlpha = Math.sin(progress * Math.PI) * .9
         ctx.beginPath()
-        ctx.arc(a.x + (b.x - a.x) * progress, a.y + (b.y - a.y) * progress, 2, 0, Math.PI * 2)
+        const blend = progress * progress * (3 - 2 * progress)
+        const travel = (progress * 3 - blend) / 2
+        ctx.arc(a.x + (b.x - a.x) * travel, a.y + (b.y - a.y) * blend, 2, 0, Math.PI * 2)
         ctx.fill()
       }
       ctx.globalAlpha = 1
@@ -90,8 +154,9 @@ export default function NeuralField() {
       previousTime = time
       phase += delta
       const ease = 1 - Math.exp(-4 * delta)
+      scroll += (targetScroll - scroll) * ease
       rotation.x += (.25 + targetY * .28 - rotation.x) * ease
-      rotation.y += (-.34 + Math.sin(phase * .24) * .36 + targetX * .4 - rotation.y) * ease
+      rotation.y += (-.34 + scroll * .72 + Math.sin(phase * .24) * .36 + targetX * .4 - rotation.y) * ease
       draw()
       frame = requestAnimationFrame(animate)
     }
@@ -104,6 +169,7 @@ export default function NeuralField() {
       } else {
         rotation.set(.25, -.34, -.34)
         phase = 0
+        scroll = 0
         draw()
       }
     }
@@ -124,9 +190,8 @@ export default function NeuralField() {
 
     function move(event: Event) {
       if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse' || !hero) return
-      const bounds = hero.getBoundingClientRect()
-      targetX = (event.clientX - bounds.left) / bounds.width * 2 - 1
-      targetY = (event.clientY - bounds.top) / bounds.height * 2 - 1
+      targetX = event.clientX / width * 2 - 1
+      targetY = event.clientY / height * 2 - 1
     }
 
     function reset() {
@@ -134,12 +199,27 @@ export default function NeuralField() {
       targetY = 0
     }
 
+    function trackScroll() {
+      targetScroll = window.scrollY / Math.max(window.innerHeight, 1)
+    }
+
+    let pulseReset = 0
+    function showStaticPulse() {
+      if (!motion.matches) return
+      draw()
+      window.clearTimeout(pulseReset)
+      pulseReset = window.setTimeout(draw, 2250)
+    }
+
+    trackScroll()
+    window.addEventListener('scroll', trackScroll, { passive: true })
     sizeObserver.observe(canvas)
     visibilityObserver.observe(canvas)
     hero.addEventListener('pointermove', move)
     hero.addEventListener('pointerleave', reset)
     motion.addEventListener('change', syncMotion)
     document.addEventListener('visibilitychange', syncMotion)
+    window.addEventListener('portfolio-neural-pulse', showStaticPulse)
 
     return () => {
       cancelAnimationFrame(frame)
@@ -149,8 +229,11 @@ export default function NeuralField() {
       hero.removeEventListener('pointerleave', reset)
       motion.removeEventListener('change', syncMotion)
       document.removeEventListener('visibilitychange', syncMotion)
+      window.removeEventListener('scroll', trackScroll)
+      window.removeEventListener('portfolio-neural-pulse', showStaticPulse)
+      window.clearTimeout(pulseReset)
     }
-  }, [])
+  }, [pulseStartedAt])
 
   return <canvas ref={ref} className="neural-field" aria-hidden="true" />
 }
