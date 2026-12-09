@@ -285,7 +285,7 @@ main { isolation: isolate; position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-name-ink {
-    animation: ink-pass 900ms var(--ease-out) 540ms;
+    animation: ink-pass 7s var(--ease-out) 540ms infinite;
     transition: clip-path 240ms var(--ease-out);
   }
   .hero-actions .primary-link span, .github-link svg, .neural-trigger-dot,
@@ -295,7 +295,7 @@ main { isolation: isolate; position: relative; }
   .gallery-controls button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--ink); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-name:hover .hero-name-ink { clip-path: inset(0); }
+  .hero-name:hover .hero-name-ink { animation: none; clip-path: inset(0); }
   .hero-actions .primary-link:hover span { transform: translateY(3px); }
   .github-link:hover svg { transform: rotate(-10deg); }
   .neural-trigger:hover .neural-trigger-dot { transform: scale(1.22); }
@@ -304,8 +304,8 @@ main { isolation: isolate; position: relative; }
 }
 @keyframes ink-pass {
   0% { clip-path: inset(0 100% 0 0); }
-  45%, 58% { clip-path: inset(0); }
-  100% { clip-path: inset(0 0 0 100%); }
+  6%, 11% { clip-path: inset(0); }
+  18%, 100% { clip-path: inset(0 0 0 100%); }
 }
 
 @media (max-width: 700px) {
