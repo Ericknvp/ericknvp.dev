@@ -49,6 +49,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     if (!canvas || !ctx || !hero) return
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const monedo = hero.querySelector('.project-monedo')
     const camera = new PerspectiveCamera(37, 1, .1, 30)
     camera.position.z = 8.3
     camera.updateMatrixWorld()
@@ -62,6 +63,9 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     let phase = 0
     let scroll = 0
     let targetScroll = 0
+    let leftShift = 0
+    let targetLeftShift = 0
+    let fadeStop = -1
     let previousTime = 0
     let frame = 0
     let visible = true
@@ -71,9 +75,15 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       const compact = width <= 700
       const connections = compact ? mobileEdges : edges
       const scale = Math.min(width * 1.2, height) * ((compact ? .49 : .72) - .06 * Math.sin(scroll * .7))
-      const centerX = width * (.64 + Math.sin(scroll * 1.4) * (compact ? .09 : .17))
+      const defaultX = .64 + Math.sin(scroll * 1.4) * (compact ? .09 : .17)
+      const centerX = width * (defaultX + (.29 - defaultX) * leftShift)
       const centerY = height * ((compact ? .62 : .52) + Math.cos(scroll) * .08)
       const prominence = 1 + Math.min(scroll, 1) * .27
+      const nextFadeStop = Math.round((compact ? 47 : 57) * (1 - leftShift) + 12 * leftShift)
+      if (nextFadeStop !== fadeStop) {
+        canvas?.style.setProperty('--neural-fade-stop', nextFadeStop + '%')
+        fadeStop = nextFadeStop
+      }
       ctx.clearRect(0, 0, width, height)
       nodes.forEach(({ position }, index) => {
         const point = projected[index].copy(position).applyEuler(rotation).project(camera)
@@ -161,6 +171,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       phase += delta
       const ease = 1 - Math.exp(-4 * delta)
       scroll += (targetScroll - scroll) * ease
+      leftShift += (targetLeftShift - leftShift) * ease
       rotation.x += (.25 + targetY * .28 - rotation.x) * ease
       rotation.y += (-.34 + scroll * .72 + Math.sin(phase * .24) * .36 + targetX * .4 - rotation.y) * ease
       draw()
@@ -176,6 +187,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         rotation.set(.25, -.34, -.34)
         phase = 0
         scroll = 0
+        leftShift = targetLeftShift
         draw()
       }
     }
@@ -207,6 +219,13 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
 
     function trackScroll() {
       targetScroll = window.scrollY / Math.max(window.innerHeight, 1)
+      const bounds = monedo?.getBoundingClientRect()
+      const focus = window.innerHeight * .53
+      targetLeftShift = bounds && bounds.top <= focus && bounds.bottom >= focus ? 1 : 0
+      if (motion.matches && leftShift !== targetLeftShift) {
+        leftShift = targetLeftShift
+        draw()
+      }
     }
 
     let pulseReset = 0
@@ -219,6 +238,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
 
     trackScroll()
     window.addEventListener('scroll', trackScroll, { passive: true })
+    window.addEventListener('resize', trackScroll)
     sizeObserver.observe(canvas)
     visibilityObserver.observe(canvas)
     hero.addEventListener('pointermove', move)
@@ -236,6 +256,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       motion.removeEventListener('change', syncMotion)
       document.removeEventListener('visibilitychange', syncMotion)
       window.removeEventListener('scroll', trackScroll)
+      window.removeEventListener('resize', trackScroll)
       window.removeEventListener('portfolio-neural-pulse', showStaticPulse)
       window.clearTimeout(pulseReset)
     }
