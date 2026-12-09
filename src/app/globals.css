@@ -139,7 +139,7 @@ main { isolation: isolate; position: relative; }
 .hero h1 {
   position: relative;
   grid-column: 1 / -1;
-  font-size: clamp(2.4rem, 14.3vw, 13rem);
+  font-size: clamp(2.4rem, 12.8vw, 11.75rem);
   line-height: 1;
   letter-spacing: -.055em;
   font-weight: 900;
@@ -147,7 +147,7 @@ main { isolation: isolate; position: relative; }
 }
 .hero-copy { align-self: end; }
 .hero-role { line-height: 1.08; }
-.portrait { justify-self: end; margin-right: clamp(0rem, 5vw, 6rem); width: min(100%, clamp(290px, 39svh, 390px)); }
+.portrait { justify-self: end; margin-right: clamp(0rem, 5vw, 6rem); width: min(100%, clamp(305px, 43svh, 420px)); }
 .github-link { display: inline-flex; align-items: center; gap: .45rem; }
 .github-link svg { width: 1.2em; height: 1.2em; }
 
