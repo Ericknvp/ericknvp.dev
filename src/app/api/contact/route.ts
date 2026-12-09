@@ -1,8 +1,6 @@
 import { Resend } from 'resend'
 import { NextRequest, NextResponse } from 'next/server'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export async function POST(req: NextRequest) {
   const { name, email, subject, message } = await req.json()
 
@@ -10,6 +8,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Todos los campos son requeridos.' }, { status: 400 })
   }
 
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) {
+    return NextResponse.json({ error: 'El correo no está disponible.' }, { status: 503 })
+  }
+
+  const resend = new Resend(apiKey)
   const { error } = await resend.emails.send({
     from: 'Portfolio <onboarding@resend.dev>',
     to: 'narvaezvegaerick@gmail.com',
