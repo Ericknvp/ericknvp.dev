@@ -16,7 +16,7 @@ export default function Avatar({ label }: { label: string }) {
     const portraitButton = button.current
     if (!portraitButton) return
 
-    const touchMotion = window.matchMedia('(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)')
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
     let visible = false
     let interval: number | undefined
     let timeout: number | undefined
@@ -29,7 +29,7 @@ export default function Avatar({ label }: { label: string }) {
     function sync() {
       stop()
       setPulsing(false)
-      if (!visible || document.hidden || !touchMotion.matches) return
+      if (!visible || document.hidden || !motion.matches) return
 
       interval = window.setInterval(() => {
         setPulsing(true)
@@ -43,13 +43,13 @@ export default function Avatar({ label }: { label: string }) {
     }, { threshold: .4 })
 
     observer.observe(portraitButton)
-    touchMotion.addEventListener('change', sync)
+    motion.addEventListener('change', sync)
     document.addEventListener('visibilitychange', sync)
 
     return () => {
       stop()
       observer.disconnect()
-      touchMotion.removeEventListener('change', sync)
+      motion.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
     }
   }, [])
