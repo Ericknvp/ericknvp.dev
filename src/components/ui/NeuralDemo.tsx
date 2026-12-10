@@ -34,7 +34,7 @@ export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
   const timer = useRef(0)
   const audio = useRef<AudioContext | null>(null)
   const running = stage === 'running'
-  const result = spanish ? 'Plato detectado' : 'Dish detected'
+  const result = spanish ? 'Propagación neuronal completada' : 'Neural signal propagation complete'
 
   useEffect(() => () => {
     window.clearTimeout(timer.current)
