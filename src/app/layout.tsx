@@ -39,7 +39,12 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const analyticsId = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_GA_ID?.trim() : undefined
+  const deployment = process.env.VERCEL_ENV
+  const production = process.env.NODE_ENV === 'production' && (!deployment || deployment === 'production')
+  const configuredAnalyticsId = process.env.NEXT_PUBLIC_GA_ID?.trim()
+  const analyticsId = production
+    ? configuredAnalyticsId || (deployment === 'production' ? 'G-NCNT1QG2GN' : undefined)
+    : undefined
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
