@@ -4,7 +4,7 @@ import type { IconType } from 'react-icons'
 import { FaAws, FaJava } from 'react-icons/fa'
 import { FiBriefcase, FiCrosshair, FiGlobe, FiLink2, FiMapPin } from 'react-icons/fi'
 import {
-  SiAndroidstudio, SiAngular, SiBootstrap, SiCss, SiDart, SiFirebase, SiFlask, SiFlutter,
+  SiAndroidstudio, SiAngular, SiBootstrap, SiClaude, SiCss, SiDart, SiFirebase, SiFlask, SiFlutter,
   SiGit, SiGithubactions, SiHtml5, SiJavascript, SiModelcontextprotocol, SiMongodb, SiMysql,
   SiN8N, SiNestjs, SiNextdotjs, SiNodedotjs, SiNumpy, SiOllama, SiOpenai, SiPhp, SiPython,
   SiReact, SiSpringboot, SiSupabase, SiTailwindcss, SiTypescript,
@@ -48,6 +48,7 @@ const groups: { es: string; en: string; items: [name: string, icon: IconType, co
     ['NumPy', SiNumpy, '#64c4f0'],
     ['Ollama', SiOllama, '#f1f2e8'],
     ['OpenAI', SiOpenai, '#71d3ba'],
+    ['Claude Code', SiClaude, '#e8a48d'],
   ] },
   { es: 'Herramientas', en: 'Tools', items: [
     ['Git', SiGit, '#ff7054'],
