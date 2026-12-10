@@ -205,13 +205,50 @@ main { isolation: isolate; position: relative; }
 }
 .neural-field[data-dragging="true"] { cursor: grabbing; }
 .neural-field:focus-visible { outline-offset: -5px; }
-.neural-orbit-hint {
+.neural-orbit-controls {
   position: fixed;
   z-index: 2;
-  inset: auto 0 max(1rem, env(safe-area-inset-bottom));
-  text-align: center;
-  color: var(--muted);
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem 1rem;
   pointer-events: none;
+}
+.neural-orbit-hint { color: var(--muted); }
+.neural-explanation { pointer-events: auto; }
+.neural-explanation summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding-inline: .8rem;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+.neural-explanation summary::-webkit-details-marker { display: none; }
+.neural-explanation summary:hover, .neural-explanation[open] summary { border-color: var(--signal); color: var(--signal); }
+.neural-explanation[open] summary svg { transform: rotate(180deg); }
+.neural-explanation-panel {
+  position: absolute;
+  inset: auto 0 calc(100% + .65rem);
+  width: min(100%, 29rem);
+  max-height: min(52svh, 22rem);
+  margin-inline: auto;
+  padding: clamp(.9rem, 4vw, 1.35rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  line-height: 1.55;
+}
+.neural-explanation-panel h2 { margin-bottom: .55rem; font-size: 1.15rem; color: var(--signal); }
+.neural-explanation-panel p + p { margin-top: .6rem; }
+.neural-explanation-panel .neural-explanation-note { color: var(--muted); font-size: .875rem; }
+@media (max-width: 700px) {
+  .neural-orbit-controls { flex-direction: column; }
 }
 .work, .profile { background: linear-gradient(90deg, #111411e0 0%, #11141170 45%, #11141138); }
 .contact { background: linear-gradient(90deg, #191e17d9, #191e1759); }

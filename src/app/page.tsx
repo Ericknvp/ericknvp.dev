@@ -9,7 +9,7 @@ import Profile, { getSkillLabels } from '@/components/sections/Profile'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
 import { FaGithub } from 'react-icons/fa'
-import { LuArrowDown, LuArrowUpRight, LuX } from 'react-icons/lu'
+import { LuArrowDown, LuArrowUpRight, LuChevronUp, LuX } from 'react-icons/lu'
 import { useEffect, useRef } from 'react'
 
 export default function Home() {
@@ -80,9 +80,34 @@ export default function Home() {
       }}>
         <NeuralField pulseStartedAt={pulseStartedAt} pulseClosedAt={pulseClosedAt} skillLabels={skillLabels} orbitReady={neuralDemo.orbitReady} spanish={spanish} />
         {neuralDemo.orbitReady && (
-          <p className="neural-orbit-hint mono" aria-hidden="true">
-            {spanish ? 'Arrastra para girar' : 'Drag to rotate'}
-          </p>
+          <div className="neural-orbit-controls">
+            <p className="neural-orbit-hint mono" aria-hidden="true">
+              {spanish ? 'Arrastra para girar' : 'Drag to rotate'}
+            </p>
+            <details className="neural-explanation" onKeyDown={event => {
+              if (event.key !== 'Escape' || !event.currentTarget.open) return
+              event.stopPropagation()
+              event.currentTarget.open = false
+              event.currentTarget.querySelector('summary')?.focus({ preventScroll: true })
+            }}>
+              <summary className="mono">
+                {spanish ? '¿Cómo funciona?' : 'How does it work?'}
+                <LuChevronUp aria-hidden="true" />
+              </summary>
+              <section className="neural-explanation-panel" aria-labelledby="neural-explanation-title" tabIndex={0}>
+                <h2 id="neural-explanation-title">{spanish ? '¿Qué es una red neuronal?' : 'What is a neural network?'}</h2>
+                <p>{spanish
+                  ? 'Es un modelo de IA formado por capas de unidades conectadas. Cada unidad combina señales usando pesos y pasa el resultado a la siguiente capa. Durante el entrenamiento, la red ajusta esos pesos a partir de ejemplos para mejorar sus predicciones.'
+                  : 'It’s an AI model made of layers of connected units. Each unit combines signals using weights and passes the result to the next layer. During training, the network adjusts those weights using examples to improve its predictions.'}</p>
+                <p>{spanish
+                  ? 'Un modelo de lenguaje usa ese proceso para predecir qué fragmento de texto podría venir después. Repite ese paso para construir una respuesta.'
+                  : 'A language model uses this process to predict which piece of text might come next. It repeats that step to build a response.'}</p>
+                <p className="neural-explanation-note">{spanish
+                  ? 'El pulso ilustra cómo avanza una señal por la red. Las etiquetas muestran habilidades de mi portafolio.'
+                  : 'The pulse illustrates how a signal travels through the network. The labels show skills from my portfolio.'}</p>
+              </section>
+            </details>
+          </div>
         )}
         {neuralFocused && (
           <button
