@@ -9,23 +9,36 @@ import Profile, { getSkillLabels } from '@/components/sections/Profile'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
 import { FaGithub } from 'react-icons/fa'
-import { LuArrowDown, LuArrowUpRight } from 'react-icons/lu'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { LuArrowDown, LuArrowUpRight, LuX } from 'react-icons/lu'
+import { useEffect, useRef } from 'react'
 
 export default function Home() {
   const { t, locale, toggle } = useLang()
   const spanish = locale === 'es'
-  const skillLabels = useMemo(() => getSkillLabels(locale), [locale])
+  const skillLabels = useRef<string[]>([])
   const pulseStartedAt = useRef(0)
-  const [neuralFocused, setNeuralFocused] = useState(false)
+  const pulseClosedAt = useRef(0)
   const main = useRef<HTMLElement>(null)
   const neuralDemo = useNeuralDemo({
-    onFocusChange: setNeuralFocused,
     onRun: () => {
+      const shuffled = getSkillLabels(locale)
+      for (let last = shuffled.length - 1; last > 0; last--) {
+        const next = Math.floor(Math.random() * (last + 1))
+        const skill = shuffled[last]
+        shuffled[last] = shuffled[next]
+        shuffled[next] = skill
+      }
+      skillLabels.current = shuffled
+      pulseClosedAt.current = 0
       pulseStartedAt.current = performance.now()
       window.dispatchEvent(new Event('portfolio-neural-pulse'))
     },
+    onClose: () => {
+      pulseClosedAt.current = performance.now()
+      window.dispatchEvent(new Event('portfolio-neural-pulse'))
+    },
   })
+  const neuralFocused = neuralDemo.focused
 
   useEffect(() => {
     if (!main.current) return
@@ -63,7 +76,22 @@ export default function Home() {
         </div>
       </header>
       <main id="inicio" ref={main} data-neural-focused={neuralFocused}>
-        <NeuralField pulseStartedAt={pulseStartedAt} skillLabels={skillLabels} />
+        <NeuralField pulseStartedAt={pulseStartedAt} pulseClosedAt={pulseClosedAt} skillLabels={skillLabels} />
+        {neuralFocused && (
+          <button
+            ref={button => { button?.focus({ preventScroll: true }) }}
+            className="neural-close mono"
+            type="button"
+            onClick={neuralDemo.close}
+            onKeyDown={event => {
+              if (event.key === 'Escape') neuralDemo.close()
+            }}
+            aria-label={spanish ? 'Cerrar simulación neuronal' : 'Close neural simulation'}
+          >
+            <LuX aria-hidden="true" />
+            {spanish ? 'Cerrar' : 'Close'}
+          </button>
+        )}
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
           <div className="shell hero-layout">
@@ -92,7 +120,7 @@ export default function Home() {
           <Contact />
         </div>
         <span className="sr-only" role="status">
-          {neuralDemo.completed && (spanish ? 'Propagación neuronal completada' : 'Neural signal propagation complete')}
+          {neuralDemo.completed && (spanish ? 'Simulación neuronal cerrada' : 'Neural simulation closed')}
         </span>
       </main>
       <footer className="shell site-footer" inert={neuralFocused}>

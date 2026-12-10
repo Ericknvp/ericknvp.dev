@@ -199,17 +199,32 @@ main { isolation: isolate; position: relative; }
 }
 .work, .profile { background: linear-gradient(90deg, #111411e0 0%, #11141170 45%, #11141138); }
 .contact { background: linear-gradient(90deg, #191e17d9, #191e1759); }
+.neural-close {
+  position: fixed;
+  z-index: 2;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .8rem;
+  background: var(--ink);
+  border: 1px solid var(--signal);
+  color: var(--paper);
+}
+.neural-close:hover { color: var(--signal); }
+body:has(main[data-neural-focused="true"]) :is(.site-header, .hero-layout, .hero-grid, .portfolio-sections, .site-footer, .portfolio-player) {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 240ms;
+}
+main[data-neural-focused="true"] .neural-field { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.site-header, .hero-layout, .hero-grid, .portfolio-sections, .site-footer, .portfolio-player) {
     transition: opacity 420ms var(--ease-out);
   }
-  body:has(main[data-neural-focused="true"]) :is(.site-header, .hero-layout, .hero-grid, .portfolio-sections, .site-footer, .portfolio-player) {
-    opacity: 0;
-    pointer-events: none;
-    transition-duration: 240ms;
-  }
-  main[data-neural-focused="true"] .neural-field { opacity: 1; }
   .neural-field { transition: opacity 420ms var(--ease-out); }
   .hero h1, .hero-copy, .portrait { animation: hero-arrive 650ms var(--ease-out) both; }
   .hero-copy { animation-delay: 80ms; }

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
-type Stage = 'idle' | 'running' | 'output'
+type Stage = 'idle' | 'running' | 'closing' | 'output'
 export const neuralFocusIn = 420
-export const neuralPulseDuration = 1800
+export const neuralPulseDuration = 3600
 export const neuralFocusOut = 480
 
 function playNeuralPulse(context: AudioContext, time: number) {
@@ -25,14 +25,16 @@ function playNeuralPulse(context: AudioContext, time: number) {
   oscillator.stop(time + .23)
 }
 
-export function useNeuralDemo({ onRun, onFocusChange }: {
+export function useNeuralDemo({ onRun, onClose }: {
   onRun: () => void
-  onFocusChange: (focused: boolean) => void
+  onClose: () => void
 }) {
   const [stage, setStage] = useState<Stage>('idle')
   const timer = useRef(0)
   const audio = useRef<AudioContext | null>(null)
-  const running = stage === 'running'
+  const trigger = useRef<HTMLButtonElement>(null)
+  const focused = stage === 'running'
+  const running = focused || stage === 'closing'
 
   useEffect(() => () => {
     window.clearTimeout(timer.current)
@@ -56,34 +58,33 @@ export function useNeuralDemo({ onRun, onFocusChange }: {
 
   function run(event: MouseEvent<HTMLButtonElement>) {
     if (running) return
-    const trigger = event.currentTarget
+    trigger.current = event.currentTarget
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     void playSound(reducedMotion ? 0 : neuralFocusIn)
     onRun()
-    if (reducedMotion) {
-      setStage('output')
-      return
-    }
     setStage('running')
-    onFocusChange(true)
-    timer.current = window.setTimeout(() => {
-      onFocusChange(false)
-      timer.current = window.setTimeout(() => {
-        setStage('output')
-        if (document.activeElement === document.body) trigger.focus({ preventScroll: true })
-      }, neuralFocusOut)
-    }, neuralFocusIn + neuralPulseDuration)
   }
 
-  return { running, completed: stage === 'output', run }
+  function close() {
+    if (!focused) return
+    onClose()
+    setStage('closing')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    timer.current = window.setTimeout(() => {
+      setStage('output')
+      if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true })
+    }, reducedMotion ? 0 : neuralFocusOut)
+  }
+
+  return { focused, running, completed: stage === 'output', run, close }
 }
 
 export default function NeuralDemo({ spanish, running, completed, run }: {
   spanish: boolean
-} & ReturnType<typeof useNeuralDemo>) {
+} & Pick<ReturnType<typeof useNeuralDemo>, 'running' | 'completed' | 'run'>) {
   return (
     <div className="neural-demo">
-      <button className="neural-trigger mono" type="button" onClick={run} aria-disabled={running}>
+      <button className="neural-trigger mono" type="button" onClick={run} aria-disabled={running} tabIndex={running ? -1 : undefined}>
         <span className="neural-trigger-dot" aria-hidden="true" />
         {completed
           ? (spanish ? 'Repetir simulación' : 'Run simulation again')

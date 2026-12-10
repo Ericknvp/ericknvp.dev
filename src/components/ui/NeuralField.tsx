@@ -40,9 +40,10 @@ const cortex = [-1, 1].flatMap(side =>
   ),
 )
 
-export default function NeuralField({ pulseStartedAt, skillLabels }: {
+export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels }: {
   pulseStartedAt: RefObject<number>
-  skillLabels: string[]
+  pulseClosedAt: RefObject<number>
+  skillLabels: RefObject<string[]>
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -61,7 +62,6 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
     const filamentEnd = accent.clone().lerp(ink, .83).getStyle()
     const highlight = accent.clone().lerp(paper, .48).getStyle()
     const nodeColor = accent.getStyle()
-    const nodeSkills = nodes.map((_, index) => skillLabels[(index * 7) % skillLabels.length])
     const labelBatches = [[0, 1], [2, 3, 4], [5, 6]].map(layers =>
       layers.flatMap(layer => {
         const candidates = nodes.map((node, index) => ({ ...node, index }))
@@ -102,19 +102,22 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       return t * t * (3 - 2 * t)
     }
 
-    function focusAt(elapsed: number) {
-      if (motion.matches) return 0
-      const enter = smoothStep(elapsed / neuralFocusIn)
-      const exit = smoothStep((elapsed - neuralFocusIn - neuralPulseDuration) / neuralFocusOut)
+    function focusAt(now: number) {
+      if (!pulseStartedAt.current) return 0
+      const closedAt = pulseClosedAt.current
+      if (motion.matches) return closedAt ? 0 : 1
+      const enter = smoothStep((Math.min(now, closedAt || now) - pulseStartedAt.current) / neuralFocusIn)
+      const exit = closedAt ? smoothStep((now - closedAt) / neuralFocusOut) : 0
       return enter * (1 - exit)
     }
 
-    function drawSkillLabels(progress: number, compact: boolean) {
+    function drawSkillLabels(progress: number, focus: number, compact: boolean) {
       if (!ctx) return
       const batchProgress = progress * labelBatches.length
-      const batch = Math.floor(batchProgress)
+      const batch = Math.min(labelBatches.length - 1, Math.floor(batchProgress))
       const localProgress = batchProgress - batch
-      const labelAlpha = Math.min(1, localProgress * 9, (1 - localProgress) * 9)
+      const fadeOut = batch === labelBatches.length - 1 ? 1 : (1 - localProgress) * 9
+      const labelAlpha = Math.min(1, localProgress * 9, fadeOut) * focus
       const labels = labelBatches[batch]
       const placed: { x: number; y: number; width: number }[] = []
       const seen = new Set<string>()
@@ -123,7 +126,8 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       ctx.textBaseline = 'middle'
       labels.forEach((index, order) => {
         if (compact && order % 2 !== 0) return
-        const label = nodeSkills[index]
+        const skills = skillLabels.current
+        const label = skills[(index * 7) % skills.length]
         if (!label || seen.has(label)) return
         const point = projected[index]
         const labelWidth = ctx.measureText(label).width
@@ -157,13 +161,12 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       if (!ctx) return
       const compact = width <= 700
       const connections = compact ? mobileEdges : edges
-      const elapsed = pulseStartedAt.current ? performance.now() - pulseStartedAt.current : -Infinity
-      const focus = focusAt(elapsed)
+      const now = performance.now()
+      const elapsed = pulseStartedAt.current ? (pulseClosedAt.current || now) - pulseStartedAt.current : -Infinity
+      const focus = focusAt(now)
       const restingScale = Math.min(width * 1.2, height) * ((compact ? .49 : .72) - .06 * Math.sin(scroll * .7))
       const compactFocus = compact || height <= 500
-      const focusedScale = compactFocus
-        ? Math.min(width * .54, height * .49)
-        : Math.min(width * .82, height * .9)
+      const focusedScale = Math.min(width * .54, height * .49)
       const scale = restingScale + (focusedScale - restingScale) * focus
       const defaultX = .64 + Math.sin(scroll * 1.4) * (compact ? .09 : .17)
       const restingX = defaultX + (.29 - defaultX) * leftShift
@@ -269,7 +272,10 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
         ctx.fill()
       }
       ctx.globalAlpha = 1
-      if (pulsing && !motion.matches) drawSkillLabels(pulseTime / neuralPulseDuration, compactFocus)
+      if (focus > 0 && pulseTime >= 0) {
+        const progress = motion.matches ? 1 : Math.min(1, pulseTime / neuralPulseDuration)
+        drawSkillLabels(progress, focus, compactFocus)
+      }
       if (fade) {
         // Draw the fade into the canvas so Safari only composites one layer.
         ctx.globalCompositeOperation = 'destination-in'
@@ -286,8 +292,7 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       const ease = 1 - Math.exp(-4 * delta)
       scroll += (targetScroll - scroll) * ease
       leftShift += (targetLeftShift - leftShift) * ease
-      const elapsed = pulseStartedAt.current ? performance.now() - pulseStartedAt.current : -Infinity
-      const focus = focusAt(elapsed)
+      const focus = focusAt(time)
       const restingX = .25 + targetY * .28
       const restingY = -.34 + scroll * .72 + Math.sin(phase * .24) * .36 + targetX * .4
       rotation.x += (restingX + (.12 - restingX) * focus - rotation.x) * ease
@@ -302,7 +307,8 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       if (visible && !motion.matches && !document.hidden) {
         frame = requestAnimationFrame(animate)
       } else {
-        rotation.set(.25, -.34, -.34)
+        const focused = focusAt(performance.now()) > 0
+        rotation.set(focused ? .12 : .25, focused ? .36 : -.34, -.34)
         phase = 0
         scroll = 0
         leftShift = targetLeftShift
@@ -346,12 +352,8 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       }
     }
 
-    let pulseReset = 0
     function showStaticPulse() {
-      if (!motion.matches) return
-      draw()
-      window.clearTimeout(pulseReset)
-      pulseReset = window.setTimeout(draw, neuralPulseDuration)
+      if (motion.matches) syncMotion()
     }
 
     trackScroll()
@@ -376,9 +378,8 @@ export default function NeuralField({ pulseStartedAt, skillLabels }: {
       window.removeEventListener('scroll', trackScroll)
       window.removeEventListener('resize', trackScroll)
       window.removeEventListener('portfolio-neural-pulse', showStaticPulse)
-      window.clearTimeout(pulseReset)
     }
-  }, [pulseStartedAt, skillLabels])
+  }, [pulseStartedAt, pulseClosedAt, skillLabels])
 
   return <canvas ref={ref} className="neural-field" aria-hidden="true" />
 }
