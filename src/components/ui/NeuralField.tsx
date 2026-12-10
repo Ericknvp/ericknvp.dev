@@ -40,10 +40,11 @@ const cortex = [-1, 1].flatMap(side =>
   ),
 )
 
-export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels }: {
+export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels, orbitReady }: {
   pulseStartedAt: RefObject<number>
   pulseClosedAt: RefObject<number>
   skillLabels: RefObject<string[]>
+  orbitReady: boolean
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -96,6 +97,8 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
     let previousTime = 0
     let frame = 0
     let visible = true
+    const orbit = new Euler(.12, .36, -.34)
+    let drag: { pointer: number; x: number; y: number } | null = null
 
     function smoothStep(progress: number) {
       const t = Math.max(0, Math.min(1, progress))
@@ -295,8 +298,8 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
       const focus = focusAt(time)
       const restingX = .25 + targetY * .28
       const restingY = -.34 + scroll * .72 + Math.sin(phase * .24) * .36 + targetX * .4
-      rotation.x += (restingX + (.12 - restingX) * focus - rotation.x) * ease
-      rotation.y += (restingY + (.36 - restingY) * focus - rotation.y) * ease
+      rotation.x += (restingX + (orbit.x - restingX) * focus - rotation.x) * ease
+      rotation.y += (restingY + (orbit.y - restingY) * focus - rotation.y) * ease
       draw()
       frame = requestAnimationFrame(animate)
     }
@@ -308,7 +311,7 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
         frame = requestAnimationFrame(animate)
       } else {
         const focused = focusAt(performance.now()) > 0
-        rotation.set(focused ? .12 : .25, focused ? .36 : -.34, -.34)
+        rotation.set(focused ? orbit.x : .25, focused ? orbit.y : -.34, -.34)
         phase = 0
         scroll = 0
         leftShift = targetLeftShift
@@ -352,7 +355,38 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
       }
     }
 
-    function showStaticPulse() {
+    function rotate(deltaX: number, deltaY: number) {
+      orbit.x = Math.max(-.23, Math.min(.47, orbit.x + deltaY))
+      orbit.y = Math.max(-.29, Math.min(1.01, orbit.y + deltaX))
+      rotation.copy(orbit)
+      draw()
+    }
+
+    function startDrag(event: PointerEvent) {
+      if (!canvas || canvas.dataset.orbitReady !== 'true' || drag || event.button !== 0) return
+      canvas.setPointerCapture(event.pointerId)
+      drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY }
+      canvas.dataset.dragging = 'true'
+    }
+
+    function moveDrag(event: PointerEvent) {
+      if (!drag || event.pointerId !== drag.pointer || pulseClosedAt.current) return
+      rotate((event.clientX - drag.x) * .008, (event.clientY - drag.y) * .008)
+      drag.x = event.clientX
+      drag.y = event.clientY
+    }
+
+    function stopDrag(event?: PointerEvent) {
+      if (!canvas || !drag || (event && event.pointerId !== drag.pointer)) return
+      const pointer = drag.pointer
+      drag = null
+      delete canvas.dataset.dragging
+      if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer)
+    }
+
+    function syncPulse() {
+      if (pulseClosedAt.current) stopDrag()
+      else orbit.set(.12, .36, -.34)
       if (motion.matches) syncMotion()
     }
 
@@ -365,7 +399,12 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
     hero.addEventListener('pointerleave', reset)
     motion.addEventListener('change', syncMotion)
     document.addEventListener('visibilitychange', syncMotion)
-    window.addEventListener('portfolio-neural-pulse', showStaticPulse)
+    canvas.addEventListener('pointerdown', startDrag)
+    canvas.addEventListener('pointermove', moveDrag)
+    canvas.addEventListener('pointerup', stopDrag)
+    canvas.addEventListener('pointercancel', stopDrag)
+    canvas.addEventListener('lostpointercapture', stopDrag)
+    window.addEventListener('portfolio-neural-pulse', syncPulse)
 
     return () => {
       cancelAnimationFrame(frame)
@@ -377,9 +416,15 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
       document.removeEventListener('visibilitychange', syncMotion)
       window.removeEventListener('scroll', trackScroll)
       window.removeEventListener('resize', trackScroll)
-      window.removeEventListener('portfolio-neural-pulse', showStaticPulse)
+      canvas.removeEventListener('pointerdown', startDrag)
+      canvas.removeEventListener('pointermove', moveDrag)
+      canvas.removeEventListener('pointerup', stopDrag)
+      canvas.removeEventListener('pointercancel', stopDrag)
+      canvas.removeEventListener('lostpointercapture', stopDrag)
+      stopDrag()
+      window.removeEventListener('portfolio-neural-pulse', syncPulse)
     }
   }, [pulseStartedAt, pulseClosedAt, skillLabels])
 
-  return <canvas ref={ref} className="neural-field" aria-hidden="true" />
+  return <canvas ref={ref} className="neural-field" data-orbit-ready={orbitReady} aria-hidden="true" />
 }

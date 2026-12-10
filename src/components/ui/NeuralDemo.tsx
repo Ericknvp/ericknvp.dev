@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
-type Stage = 'idle' | 'running' | 'closing' | 'output'
+type Stage = 'idle' | 'running' | 'orbit' | 'closing' | 'output'
 export const neuralFocusIn = 420
 export const neuralPulseDuration = 3600
 export const neuralFocusOut = 480
@@ -33,7 +33,8 @@ export function useNeuralDemo({ onRun, onClose }: {
   const timer = useRef(0)
   const audio = useRef<AudioContext | null>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const focused = stage === 'running'
+  const orbitReady = stage === 'orbit'
+  const focused = stage === 'running' || orbitReady
   const running = focused || stage === 'closing'
 
   useEffect(() => () => {
@@ -62,21 +63,28 @@ export function useNeuralDemo({ onRun, onClose }: {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     void playSound(reducedMotion ? 0 : neuralFocusIn)
     onRun()
-    setStage('running')
+    setStage(reducedMotion ? 'orbit' : 'running')
+    if (!reducedMotion) {
+      timer.current = window.setTimeout(() => setStage('orbit'), neuralFocusIn + neuralPulseDuration)
+    }
   }
 
   function close() {
     if (!focused) return
+    window.clearTimeout(timer.current)
+    const focusedControl = document.activeElement
     onClose()
     setStage('closing')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     timer.current = window.setTimeout(() => {
       setStage('output')
-      if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true })
+      if (document.activeElement === document.body || document.activeElement === focusedControl) {
+        trigger.current?.focus({ preventScroll: true })
+      }
     }, reducedMotion ? 0 : neuralFocusOut)
   }
 
-  return { focused, running, completed: stage === 'output', run, close }
+  return { focused, orbitReady, running, completed: stage === 'output', run, close }
 }
 
 export default function NeuralDemo({ spanish, running, completed, run }: {

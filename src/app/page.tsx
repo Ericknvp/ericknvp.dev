@@ -76,7 +76,7 @@ export default function Home() {
         </div>
       </header>
       <main id="inicio" ref={main} data-neural-focused={neuralFocused}>
-        <NeuralField pulseStartedAt={pulseStartedAt} pulseClosedAt={pulseClosedAt} skillLabels={skillLabels} />
+        <NeuralField pulseStartedAt={pulseStartedAt} pulseClosedAt={pulseClosedAt} skillLabels={skillLabels} orbitReady={neuralDemo.orbitReady} />
         {neuralFocused && (
           <button
             ref={button => { button?.focus({ preventScroll: true }) }}

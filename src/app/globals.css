@@ -197,6 +197,13 @@ main { isolation: isolate; position: relative; }
   height: 100%;
   pointer-events: none;
 }
+.neural-field[data-orbit-ready="true"] {
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.neural-field[data-dragging="true"] { cursor: grabbing; }
 .work, .profile { background: linear-gradient(90deg, #111411e0 0%, #11141170 45%, #11141138); }
 .contact { background: linear-gradient(90deg, #191e17d9, #191e1759); }
 .neural-close {
