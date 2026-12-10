@@ -41,11 +41,12 @@ const cortex = [-1, 1].flatMap(side =>
   ),
 )
 
-export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels, orbitReady }: {
+export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels, orbitReady, spanish }: {
   pulseStartedAt: RefObject<number>
   pulseClosedAt: RefObject<number>
   skillLabels: RefObject<string[]>
   orbitReady: boolean
+  spanish: boolean
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -388,6 +389,20 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
       if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer)
     }
 
+    function rotateWithKeys(event: KeyboardEvent) {
+      if (canvas?.dataset.orbitReady !== 'true') return
+      const steps: Record<string, [number, number]> = {
+        ArrowLeft: [-.08, 0],
+        ArrowRight: [.08, 0],
+        ArrowUp: [0, -.08],
+        ArrowDown: [0, .08],
+      }
+      const step = steps[event.key]
+      if (!Array.isArray(step)) return
+      event.preventDefault()
+      rotate(...step)
+    }
+
     function syncPulse() {
       if (pulseClosedAt.current) stopDrag()
       else orbit.set(.12, .36, -.34)
@@ -408,6 +423,7 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
     canvas.addEventListener('pointerup', stopDrag)
     canvas.addEventListener('pointercancel', stopDrag)
     canvas.addEventListener('lostpointercapture', stopDrag)
+    canvas.addEventListener('keydown', rotateWithKeys)
     window.addEventListener('portfolio-neural-pulse', syncPulse)
 
     return () => {
@@ -425,10 +441,22 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
       canvas.removeEventListener('pointerup', stopDrag)
       canvas.removeEventListener('pointercancel', stopDrag)
       canvas.removeEventListener('lostpointercapture', stopDrag)
+      canvas.removeEventListener('keydown', rotateWithKeys)
       stopDrag()
       window.removeEventListener('portfolio-neural-pulse', syncPulse)
     }
   }, [pulseStartedAt, pulseClosedAt, skillLabels])
 
-  return <canvas ref={ref} className="neural-field" data-orbit-ready={orbitReady} aria-hidden="true" />
+  return (
+    <canvas
+      ref={ref}
+      className="neural-field"
+      data-orbit-ready={orbitReady}
+      tabIndex={orbitReady ? 0 : undefined}
+      aria-hidden={!orbitReady}
+      aria-label={orbitReady
+        ? (spanish ? 'Red neuronal. Usa las flechas para girar.' : 'Neural network. Use the arrow keys to rotate.')
+        : undefined}
+    />
+  )
 }

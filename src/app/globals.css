@@ -204,6 +204,15 @@ main { isolation: isolate; position: relative; }
   cursor: grab;
 }
 .neural-field[data-dragging="true"] { cursor: grabbing; }
+.neural-field:focus-visible { outline-offset: -5px; }
+.neural-orbit-hint {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 max(1rem, env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
 .work, .profile { background: linear-gradient(90deg, #111411e0 0%, #11141170 45%, #11141138); }
 .contact { background: linear-gradient(90deg, #191e17d9, #191e1759); }
 .neural-close {

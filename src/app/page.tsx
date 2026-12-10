@@ -75,17 +75,21 @@ export default function Home() {
           </button>
         </div>
       </header>
-      <main id="inicio" ref={main} data-neural-focused={neuralFocused}>
-        <NeuralField pulseStartedAt={pulseStartedAt} pulseClosedAt={pulseClosedAt} skillLabels={skillLabels} orbitReady={neuralDemo.orbitReady} />
+      <main id="inicio" ref={main} data-neural-focused={neuralFocused} onKeyDown={event => {
+        if (neuralFocused && event.key === 'Escape') neuralDemo.close()
+      }}>
+        <NeuralField pulseStartedAt={pulseStartedAt} pulseClosedAt={pulseClosedAt} skillLabels={skillLabels} orbitReady={neuralDemo.orbitReady} spanish={spanish} />
+        {neuralDemo.orbitReady && (
+          <p className="neural-orbit-hint mono" aria-hidden="true">
+            {spanish ? 'Arrastra para girar' : 'Drag to rotate'}
+          </p>
+        )}
         {neuralFocused && (
           <button
             ref={button => { button?.focus({ preventScroll: true }) }}
             className="neural-close mono"
             type="button"
             onClick={neuralDemo.close}
-            onKeyDown={event => {
-              if (event.key === 'Escape') neuralDemo.close()
-            }}
             aria-label={spanish ? 'Cerrar simulación neuronal' : 'Close neural simulation'}
           >
             <LuX aria-hidden="true" />
