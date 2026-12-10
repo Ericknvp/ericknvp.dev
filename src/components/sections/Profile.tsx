@@ -2,10 +2,11 @@
 
 import type { IconType } from 'react-icons'
 import { FaAws, FaJava } from 'react-icons/fa'
-import { FiBriefcase, FiCrosshair, FiGlobe, FiMapPin } from 'react-icons/fi'
+import { FiBriefcase, FiCrosshair, FiGlobe, FiLink2, FiMapPin } from 'react-icons/fi'
 import {
   SiAndroidstudio, SiAngular, SiBootstrap, SiCss, SiDart, SiFirebase, SiFlask, SiFlutter,
-  SiGit, SiGithubactions, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiN8N, SiNextdotjs, SiPhp, SiPython,
+  SiGit, SiGithubactions, SiHtml5, SiJavascript, SiModelcontextprotocol, SiMongodb, SiMysql,
+  SiN8N, SiNestjs, SiNextdotjs, SiNodedotjs, SiNumpy, SiOllama, SiOpenai, SiPhp, SiPython,
   SiReact, SiSpringboot, SiSupabase, SiTailwindcss, SiTypescript,
 } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
@@ -35,9 +36,18 @@ const groups: { es: string; en: string; items: [name: string, icon: IconType, co
     ['Python', SiPython, '#63aee1'],
     ['Flask', SiFlask, '#dae4d8'],
     ['PHP', SiPhp, '#a6a8e7'],
+    ['Node.js', SiNodedotjs, '#83ca57'],
+    ['NestJS', SiNestjs, '#ff6683'],
+    ['APIs REST', FiLink2, '#70d5e1'],
     ['MySQL', SiMysql, '#71b7d6'],
     ['MongoDB', SiMongodb, '#68c56e'],
     ['Supabase', SiSupabase, '#3fcf8e'],
+  ] },
+  { es: 'Herramientas de IA', en: 'AI Tools', items: [
+    ['MCP', SiModelcontextprotocol, '#f1f2e8'],
+    ['NumPy', SiNumpy, '#64c4f0'],
+    ['Ollama', SiOllama, '#f1f2e8'],
+    ['OpenAI', SiOpenai, '#71d3ba'],
   ] },
   { es: 'Herramientas', en: 'Tools', items: [
     ['Git', SiGit, '#ff7054'],
@@ -84,7 +94,7 @@ export default function Profile() {
               <dd>
                 <ul className="skill-list" data-columns={group.items.length === 9 ? 3 : group.items.length === 5 ? 5 : 4}>
                   {group.items.map(([name, Icon, color]) => (
-                    <li key={name}><Icon aria-hidden="true" color={color} /><span>{name}</span></li>
+                    <li key={name}><Icon aria-hidden="true" color={color} /><span>{name === 'APIs REST' && locale === 'en' ? 'REST APIs' : name}</span></li>
                   ))}
                 </ul>
               </dd>
