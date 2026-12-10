@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import './globals.css'
 import { LanguageProvider } from '@/providers/LanguageProvider'
 
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const analyticsId = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_GA_ID?.trim() : undefined
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
@@ -45,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
+        {analyticsId && <GoogleAnalytics gaId={analyticsId} />}
       </body>
     </html>
   )
