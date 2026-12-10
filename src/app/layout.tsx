@@ -2,6 +2,20 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { LanguageProvider } from '@/providers/LanguageProvider'
 
+const accentColors = ['#d2fa76', '#ffe169', '#82caff', '#ffb36a', '#ff858b', '#cda5ff']
+
+const selectAccent = `
+  (() => {
+    const colors = ${JSON.stringify(accentColors)};
+    const key = 'portfolio-accent';
+    let previous;
+    try { previous = sessionStorage.getItem(key); } catch {}
+    const choices = colors.filter(color => color !== previous);
+    const accent = choices[Math.floor(Math.random() * choices.length)];
+    document.documentElement.style.setProperty('--signal', accent);
+    try { sessionStorage.setItem(key, accent); } catch {}
+  })();
+`
 
 export const metadata: Metadata = {
   title: 'Ericknvp - Full Stack Developer',
@@ -25,7 +39,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: selectAccent }} />
+      </head>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>

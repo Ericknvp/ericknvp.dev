@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { FaPause, FaPlay } from 'react-icons/fa'
+import { LuArrowUpRight } from 'react-icons/lu'
 import { useLang } from '@/providers/LanguageProvider'
 
 type Shot = { src: string; originalQuality?: boolean; label?: { es: string; en: string } }
@@ -118,8 +119,8 @@ export default function Projects() {
                 </dl>
               </details>
               <div className="project-links">
-                {project.live && <a href={project.live}>{locale === 'es' ? 'Visitar sitio' : 'Visit site'} ↗</a>}
-                {project.repo && <a href={project.repo}>GitHub ↗</a>}
+                {project.live && <a className="project-visit" href={project.live}>{locale === 'es' ? 'Visitar sitio' : 'Visit site'}</a>}
+                {project.repo && <a href={project.repo}>GitHub <LuArrowUpRight className="inline-arrow" aria-hidden="true" /></a>}
               </div>
             </div>
           </article>

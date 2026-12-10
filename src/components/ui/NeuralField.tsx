@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type RefObject } from 'react'
-import { Euler, PerspectiveCamera, Vector3 } from 'three'
+import { Color, Euler, PerspectiveCamera, Vector3 } from 'three'
 
 const layerSizes = [9, 18, 30, 38, 30, 18, 9]
 const nodes = layerSizes.flatMap((count, layer) =>
@@ -48,6 +48,16 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx || !hero) return
 
+    const styles = getComputedStyle(canvas)
+    const accent = new Color(styles.getPropertyValue('--signal').trim())
+    const ink = new Color(styles.getPropertyValue('--ink').trim())
+    const paper = new Color(styles.getPropertyValue('--paper').trim())
+    const filamentStart = accent.clone().lerp(ink, .92).getStyle()
+    const filamentMiddle = accent.clone().lerp(ink, .22).getStyle()
+    const filamentEnd = accent.clone().lerp(ink, .83).getStyle()
+    const highlight = accent.clone().lerp(paper, .48).getStyle()
+    const nodeColor = accent.getStyle()
+
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const monedo = hero.querySelector('.project-monedo')
     const camera = new PerspectiveCamera(37, 1, .1, 30)
@@ -93,10 +103,10 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
 
       ctx.lineWidth = .8
       const filament = ctx.createLinearGradient(centerX - scale, centerY + scale * .5, centerX + scale, centerY - scale * .5)
-      filament.addColorStop(0, '#304d3d')
-      filament.addColorStop(.5, '#b0e780')
-      filament.addColorStop(.72, '#f0ffbb')
-      filament.addColorStop(1, '#426c54')
+      filament.addColorStop(0, filamentStart)
+      filament.addColorStop(.5, filamentMiddle)
+      filament.addColorStop(.72, highlight)
+      filament.addColorStop(1, filamentEnd)
       ctx.strokeStyle = filament
       ctx.lineWidth = .85
 
@@ -136,14 +146,13 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         ctx.stroke()
       }
 
-      ctx.fillStyle = '#c7f68c'
       projected.forEach((point, index) => {
         const lead = index % 6 === 0
         const depth = .5 + Math.min(.5, Math.max(0, (.985 - point.z) * 24))
         const layer = nodes[index].layer
         const activation = activationFor(layer)
         const endpoint = layer === 0 || layer === layerSizes.length - 1
-        ctx.fillStyle = endpoint ? (layer === 0 ? '#a4d4bb' : '#efffb1') : '#c7f68c'
+        ctx.fillStyle = endpoint ? (layer === 0 ? filamentMiddle : highlight) : nodeColor
         ctx.globalAlpha = Math.min(1, (lead ? depth : depth * .55) + activation)
         ctx.beginPath()
         ctx.arc(point.x, point.y, (endpoint ? 2.5 : lead ? 2.25 : 1.05) + activation * 2, 0, Math.PI * 2)
@@ -157,7 +166,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       })
       ctx.globalAlpha = 1
 
-      ctx.fillStyle = '#ebffbc'
+      ctx.fillStyle = highlight
       for (let index = 0; index < connections.length; index += 17) {
         const edge = connections[index]
         const a = projected[edge.from]

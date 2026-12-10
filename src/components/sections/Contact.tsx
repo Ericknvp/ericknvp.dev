@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { LuArrowUpRight } from 'react-icons/lu'
 import { useLang } from '@/providers/LanguageProvider'
 
 const email = 'narvaezvegaerick@gmail.com'
@@ -37,7 +38,7 @@ export default function Contact() {
         <div>
           <h2 className="section-title-motion"><span>{t.contact.title}</span></h2>
           {t.contact.desc && <p>{t.contact.desc}</p>}
-          <a className="contact-email" href={'mailto:' + email}>{email} ↗</a>
+          <a className="contact-email" href={'mailto:' + email}>{email} <LuArrowUpRight className="inline-arrow" aria-hidden="true" /></a>
         </div>
         {status === 'success' ? (
           <div role="status">
@@ -55,7 +56,7 @@ export default function Contact() {
             <label>{t.contact.message}<textarea name="message" rows={5} required /></label>
             {status === 'error' && <p role="alert">{t.contact.error}</p>}
             <button className="primary-link" disabled={status === 'loading'}>
-              {status === 'loading' ? t.contact.sending : t.contact.send} <span aria-hidden="true">↗</span>
+              {status === 'loading' ? t.contact.sending : t.contact.send} <LuArrowUpRight className="inline-arrow" aria-hidden="true" />
             </button>
           </form>
         )}
