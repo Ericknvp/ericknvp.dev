@@ -21,6 +21,7 @@ const edges = nodes.flatMap(({ layer, position }, from) =>
 )
 
 const mobileEdges = edges.filter((edge, index) => index === 0 || edge.from !== edges[index - 1].from)
+const secondaryEdges = new Set(edges.filter((edge, index) => edge.from === edges[index - 2]?.from))
 
 // Two folded hemispheres frame the layers through which the signal travels.
 const cortex = [-1, 1].flatMap(side =>
@@ -207,7 +208,7 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
 
       cortex.forEach((fold, index) => {
         if (compact && index % 11 % 2 === 1) return
-        ctx.globalAlpha = (index % 3 === 0 ? .45 : .24) * prominence
+        ctx.globalAlpha = (index % 3 === 0 ? .35 : .16) * prominence * (1 - focus * .45)
         ctx.beginPath()
         fold.forEach((position, sample) => {
           pen.copy(position).applyEuler(rotation).project(camera)
@@ -229,11 +230,14 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
         return Math.max(0, 1 - Math.abs(layer - activeLayer))
       }
 
-      for (const { from, to } of connections) {
+      for (const edge of connections) {
+        const { from, to } = edge
         const a = projected[from]
         const b = projected[to]
         const activation = activationFor(nodes[from].layer)
-        ctx.globalAlpha = Math.min(1, (from % 7 === 0 ? .48 : .17) * prominence + activation * .59)
+        const opacity = (from % 7 === 0 ? .42 : .15) * prominence
+        const weight = secondaryEdges.has(edge) ? .72 - focus * .4 : 1
+        ctx.globalAlpha = Math.min(1, weight * (opacity + activation * .59))
         ctx.lineWidth = .8 + activation
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
@@ -267,7 +271,7 @@ export default function NeuralField({ pulseStartedAt, pulseClosedAt, skillLabels
         const a = projected[edge.from]
         const b = projected[edge.to]
         const progress = (phase * .55 + index * .113) % 1
-        ctx.globalAlpha = Math.sin(progress * Math.PI) * .9
+        ctx.globalAlpha = Math.sin(progress * Math.PI) * (.8 - focus * .25)
         ctx.beginPath()
         const blend = progress * progress * (3 - 2 * progress)
         const travel = (progress * 3 - blend) / 2
