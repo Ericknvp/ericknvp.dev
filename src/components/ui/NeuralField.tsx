@@ -50,7 +50,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     if (!canvas || !ctx || !hero) return
 
     const styles = getComputedStyle(canvas)
-    const accent = new Color(styles.getPropertyValue('--signal').trim())
+    const accent = new Color(styles.getPropertyValue('--signal').trim() || '#d2fa76')
     const ink = new Color(styles.getPropertyValue('--ink').trim())
     const paper = new Color(styles.getPropertyValue('--paper').trim())
     const filamentStart = accent.clone().lerp(ink, .92).getStyle()
@@ -77,6 +77,8 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     let leftShift = 0
     let targetLeftShift = 0
     let fadeStop = -1
+    let fadeWidth = 0
+    let fade: CanvasGradient | undefined
     let previousTime = 0
     let frame = 0
     let visible = true
@@ -109,9 +111,16 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       const centerY = height * (restingY + (.49 - restingY) * focus)
       const prominence = 1 + Math.min(scroll, 1) * .27 + focus * .46
       const nextFadeStop = Math.round(((compact ? 47 : 57) * (1 - leftShift) + 12 * leftShift) * (1 - focus))
-      if (nextFadeStop !== fadeStop) {
-        canvas?.style.setProperty('--neural-fade-stop', nextFadeStop + '%')
+      if (nextFadeStop !== fadeStop || width !== fadeWidth) {
         fadeStop = nextFadeStop
+        fadeWidth = width
+        fade = undefined
+        if (fadeStop > 0) {
+          const start = compact ? 0 : Math.min(14, fadeStop / 4)
+          fade = ctx.createLinearGradient(width * start / 100, 0, width * fadeStop / 100, 0)
+          fade.addColorStop(0, 'transparent')
+          fade.addColorStop(1, '#000')
+        }
       }
       ctx.clearRect(0, 0, width, height)
       nodes.forEach(({ position }, index) => {
@@ -199,6 +208,13 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         ctx.fill()
       }
       ctx.globalAlpha = 1
+      if (fade) {
+        // Draw the fade into the canvas so Safari only composites one layer.
+        ctx.globalCompositeOperation = 'destination-in'
+        ctx.fillStyle = fade
+        ctx.fillRect(0, 0, width, height)
+        ctx.globalCompositeOperation = 'source-over'
+      }
     }
 
     function animate(time: number) {

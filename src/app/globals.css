@@ -134,6 +134,7 @@ dt { color: var(--signal); margin-bottom: .2rem; }
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+  text-shadow: none;
 }
 .project-links .project-visit:hover, .project-links .project-visit:active { background: var(--paper); }
 .contact { background: var(--panel); border-block: 1px solid var(--line); }
@@ -195,7 +196,6 @@ main { isolation: isolate; position: relative; }
   width: 100%;
   height: 100%;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent min(14%, var(--neural-fade-stop, 57%) / 4), #000 var(--neural-fade-stop, 57%));
 }
 .work, .profile { background: linear-gradient(90deg, #111411e0 0%, #11141170 45%, #11141138); }
 .contact { background: linear-gradient(90deg, #191e17d9, #191e1759); }
@@ -245,7 +245,7 @@ main { isolation: isolate; position: relative; }
   .hero-layout { grid-template-columns: 1fr; row-gap: 1.45rem; padding-block: 3rem 2.75rem; }
   .hero h1 { font-size: clamp(2.4rem, 16vw, 7.2rem); }
   .portrait { justify-self: center; width: min(82%, 330px); margin-right: 0; }
-  .neural-field { opacity: .68; mask-image: linear-gradient(90deg, transparent, #000 var(--neural-fade-stop, 47%)); }
+  .neural-field { opacity: .8; }
 }
 
 .site-footer { padding-bottom: 5.5rem; }
