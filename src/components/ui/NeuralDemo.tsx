@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
 type Stage = 'idle' | 'running' | 'output'
 export const neuralFocusIn = 420
@@ -25,17 +25,14 @@ function playNeuralPulse(context: AudioContext, time: number) {
   oscillator.stop(time + .23)
 }
 
-export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
-  spanish: boolean
+export function useNeuralDemo({ onRun, onFocusChange }: {
   onRun: () => void
   onFocusChange: (focused: boolean) => void
 }) {
   const [stage, setStage] = useState<Stage>('idle')
   const timer = useRef(0)
-  const trigger = useRef<HTMLButtonElement>(null)
   const audio = useRef<AudioContext | null>(null)
   const running = stage === 'running'
-  const result = spanish ? 'Propagación neuronal completada' : 'Neural signal propagation complete'
 
   useEffect(() => () => {
     window.clearTimeout(timer.current)
@@ -57,8 +54,9 @@ export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
     }
   }
 
-  function run() {
+  function run(event: MouseEvent<HTMLButtonElement>) {
     if (running) return
+    const trigger = event.currentTarget
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     void playSound(reducedMotion ? 0 : neuralFocusIn)
     onRun()
@@ -72,20 +70,25 @@ export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
       onFocusChange(false)
       timer.current = window.setTimeout(() => {
         setStage('output')
-        if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true })
+        if (document.activeElement === document.body) trigger.focus({ preventScroll: true })
       }, neuralFocusOut)
     }, neuralFocusIn + neuralPulseDuration)
   }
 
+  return { running, completed: stage === 'output', run }
+}
+
+export default function NeuralDemo({ spanish, running, completed, run }: {
+  spanish: boolean
+} & ReturnType<typeof useNeuralDemo>) {
   return (
     <div className="neural-demo">
-      <button ref={trigger} className="neural-trigger mono" type="button" onClick={run} aria-disabled={running}>
+      <button className="neural-trigger mono" type="button" onClick={run} aria-disabled={running}>
         <span className="neural-trigger-dot" aria-hidden="true" />
-        {stage === 'output'
+        {completed
           ? (spanish ? 'Repetir simulación' : 'Run simulation again')
           : (spanish ? 'Activar red neuronal' : 'Activate neural network')}
       </button>
-      <span className="sr-only" role="status">{stage === 'output' ? result : ''}</span>
     </div>
   )
 }

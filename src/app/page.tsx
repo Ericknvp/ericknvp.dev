@@ -2,7 +2,7 @@
 
 import Avatar from '@/components/ui/Avatar'
 import NeuralField from '@/components/ui/NeuralField'
-import NeuralDemo from '@/components/ui/NeuralDemo'
+import NeuralDemo, { useNeuralDemo } from '@/components/ui/NeuralDemo'
 import MusicPlayer from '@/components/ui/MusicPlayer'
 import Projects from '@/components/sections/Projects'
 import Profile, { getSkillLabels } from '@/components/sections/Profile'
@@ -19,6 +19,13 @@ export default function Home() {
   const pulseStartedAt = useRef(0)
   const [neuralFocused, setNeuralFocused] = useState(false)
   const main = useRef<HTMLElement>(null)
+  const neuralDemo = useNeuralDemo({
+    onFocusChange: setNeuralFocused,
+    onRun: () => {
+      pulseStartedAt.current = performance.now()
+      window.dispatchEvent(new Event('portfolio-neural-pulse'))
+    },
+  })
 
   useEffect(() => {
     if (!main.current) return
@@ -71,6 +78,7 @@ export default function Home() {
                 <a className="primary-link" href="#projects">{t.hero.cta_projects} <LuArrowDown className="inline-arrow" aria-hidden="true" /></a>
                 <a className="github-link" href="https://github.com/Ericknvp"><FaGithub aria-hidden="true" /> GitHub</a>
               </div>
+              <NeuralDemo spanish={spanish} {...neuralDemo} />
             </div>
             <figure className="portrait" inert={neuralFocused}>
               <Avatar label={spanish ? 'Retrato de Erick en ASCII' : 'Erick’s ASCII portrait'} />
@@ -80,14 +88,12 @@ export default function Home() {
         </section>
         <div className="portfolio-sections" inert={neuralFocused}>
           <Projects />
-          <Profile simulation={
-            <NeuralDemo spanish={spanish} onFocusChange={setNeuralFocused} onRun={() => {
-              pulseStartedAt.current = performance.now()
-              window.dispatchEvent(new Event('portfolio-neural-pulse'))
-            }} />
-          } />
+          <Profile simulation={<NeuralDemo spanish={spanish} {...neuralDemo} />} />
           <Contact />
         </div>
+        <span className="sr-only" role="status">
+          {neuralDemo.completed && (spanish ? 'Propagación neuronal completada' : 'Neural signal propagation complete')}
+        </span>
       </main>
       <footer className="shell site-footer" inert={neuralFocused}>
         <small>© {new Date().getFullYear()} {t.footer.copyright}</small>

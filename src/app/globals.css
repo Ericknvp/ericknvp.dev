@@ -277,6 +277,7 @@ main { isolation: isolate; position: relative; }
 @keyframes spin-vinyl { to { transform: rotate(1turn); } }
 
 .neural-demo { margin-bottom: .75rem; }
+.hero-copy .neural-demo { margin: 1.1rem 0 0; }
 .neural-trigger {
   display: inline-flex;
   align-items: center;
