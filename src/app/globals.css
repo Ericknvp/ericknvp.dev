@@ -276,12 +276,12 @@ main { isolation: isolate; position: relative; }
 }
 @keyframes spin-vinyl { to { transform: rotate(1turn); } }
 
+.neural-demo { margin-bottom: .75rem; }
 .neural-trigger {
   display: inline-flex;
   align-items: center;
   gap: .65rem;
   min-height: 44px;
-  margin-top: 1.1rem;
   color: var(--muted);
 }
 .neural-trigger:hover { color: var(--signal); }

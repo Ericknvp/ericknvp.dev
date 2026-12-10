@@ -32,6 +32,7 @@ export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
 }) {
   const [stage, setStage] = useState<Stage>('idle')
   const timer = useRef(0)
+  const trigger = useRef<HTMLButtonElement>(null)
   const audio = useRef<AudioContext | null>(null)
   const running = stage === 'running'
   const result = spanish ? 'Propagación neuronal completada' : 'Neural signal propagation complete'
@@ -69,13 +70,16 @@ export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
     onFocusChange(true)
     timer.current = window.setTimeout(() => {
       onFocusChange(false)
-      timer.current = window.setTimeout(() => setStage('output'), neuralFocusOut)
+      timer.current = window.setTimeout(() => {
+        setStage('output')
+        if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true })
+      }, neuralFocusOut)
     }, neuralFocusIn + neuralPulseDuration)
   }
 
   return (
     <div className="neural-demo">
-      <button className="neural-trigger mono" type="button" onClick={run} aria-disabled={running}>
+      <button ref={trigger} className="neural-trigger mono" type="button" onClick={run} aria-disabled={running}>
         <span className="neural-trigger-dot" aria-hidden="true" />
         {stage === 'output'
           ? (spanish ? 'Repetir simulación' : 'Run simulation again')

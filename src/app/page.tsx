@@ -5,16 +5,17 @@ import NeuralField from '@/components/ui/NeuralField'
 import NeuralDemo from '@/components/ui/NeuralDemo'
 import MusicPlayer from '@/components/ui/MusicPlayer'
 import Projects from '@/components/sections/Projects'
-import Profile from '@/components/sections/Profile'
+import Profile, { getSkillLabels } from '@/components/sections/Profile'
 import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
 import { FaGithub } from 'react-icons/fa'
 import { LuArrowDown, LuArrowUpRight } from 'react-icons/lu'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 export default function Home() {
   const { t, locale, toggle } = useLang()
   const spanish = locale === 'es'
+  const skillLabels = useMemo(() => getSkillLabels(locale), [locale])
   const pulseStartedAt = useRef(0)
   const [neuralFocused, setNeuralFocused] = useState(false)
   const main = useRef<HTMLElement>(null)
@@ -55,7 +56,7 @@ export default function Home() {
         </div>
       </header>
       <main id="inicio" ref={main} data-neural-focused={neuralFocused}>
-        <NeuralField pulseStartedAt={pulseStartedAt} />
+        <NeuralField pulseStartedAt={pulseStartedAt} skillLabels={skillLabels} />
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
           <div className="shell hero-layout">
@@ -70,10 +71,6 @@ export default function Home() {
                 <a className="primary-link" href="#projects">{t.hero.cta_projects} <LuArrowDown className="inline-arrow" aria-hidden="true" /></a>
                 <a className="github-link" href="https://github.com/Ericknvp"><FaGithub aria-hidden="true" /> GitHub</a>
               </div>
-              <NeuralDemo spanish={spanish} onFocusChange={setNeuralFocused} onRun={() => {
-                pulseStartedAt.current = performance.now()
-                window.dispatchEvent(new Event('portfolio-neural-pulse'))
-              }} />
             </div>
             <figure className="portrait" inert={neuralFocused}>
               <Avatar label={spanish ? 'Retrato de Erick en ASCII' : 'Erick’s ASCII portrait'} />
@@ -83,7 +80,12 @@ export default function Home() {
         </section>
         <div className="portfolio-sections" inert={neuralFocused}>
           <Projects />
-          <Profile />
+          <Profile simulation={
+            <NeuralDemo spanish={spanish} onFocusChange={setNeuralFocused} onRun={() => {
+              pulseStartedAt.current = performance.now()
+              window.dispatchEvent(new Event('portfolio-neural-pulse'))
+            }} />
+          } />
           <Contact />
         </div>
       </main>

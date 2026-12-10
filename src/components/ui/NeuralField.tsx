@@ -40,7 +40,10 @@ const cortex = [-1, 1].flatMap(side =>
   ),
 )
 
-export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObject<number> }) {
+export default function NeuralField({ pulseStartedAt, skillLabels }: {
+  pulseStartedAt: RefObject<number>
+  skillLabels: string[]
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -58,6 +61,17 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     const filamentEnd = accent.clone().lerp(ink, .83).getStyle()
     const highlight = accent.clone().lerp(paper, .48).getStyle()
     const nodeColor = accent.getStyle()
+    const nodeSkills = nodes.map((_, index) => skillLabels[(index * 7) % skillLabels.length])
+    const labelBatches = [[0, 1], [2, 3, 4], [5, 6]].map(layers =>
+      layers.flatMap(layer => {
+        const candidates = nodes.map((node, index) => ({ ...node, index }))
+          .filter(node => node.layer === layer)
+          .sort((a, b) => b.position.y - a.position.y)
+        const top = candidates[0].index
+        const bottom = candidates[candidates.length - 1].index
+        return layer % 2 === 0 ? [top, bottom] : [bottom, top]
+      }),
+    )
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const monedo = hero.querySelector('.project-monedo')
@@ -93,6 +107,50 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       const enter = smoothStep(elapsed / neuralFocusIn)
       const exit = smoothStep((elapsed - neuralFocusIn - neuralPulseDuration) / neuralFocusOut)
       return enter * (1 - exit)
+    }
+
+    function drawSkillLabels(progress: number, compact: boolean) {
+      if (!ctx) return
+      const batchProgress = progress * labelBatches.length
+      const batch = Math.floor(batchProgress)
+      const localProgress = batchProgress - batch
+      const labelAlpha = Math.min(1, localProgress * 9, (1 - localProgress) * 9)
+      const labels = labelBatches[batch]
+      const placed: { x: number; y: number; width: number }[] = []
+      const seen = new Set<string>()
+
+      ctx.font = `${compact ? 12 : 14}px ui-monospace, SFMono-Regular, Menlo, monospace`
+      ctx.textBaseline = 'middle'
+      labels.forEach((index, order) => {
+        if (compact && order % 2 !== 0) return
+        const label = nodeSkills[index]
+        if (!label || seen.has(label)) return
+        const point = projected[index]
+        const labelWidth = ctx.measureText(label).width
+        const offset = nodes[index].position.y > 0 ? -19 : 19
+        const x = Math.max(10, Math.min(width - labelWidth - 10, point.x - labelWidth / 2))
+        const y = Math.max(15, Math.min(height - 15, point.y + offset))
+        if (placed.some(other => Math.abs(y - other.y) < 20
+          && x < other.x + other.width + 8 && x + labelWidth + 8 > other.x)) return
+
+        placed.push({ x, y, width: labelWidth })
+        seen.add(label)
+        ctx.globalAlpha = labelAlpha * .65
+        ctx.strokeStyle = nodeColor
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.moveTo(point.x, point.y)
+        ctx.lineTo(x + labelWidth / 2, y - Math.sign(offset) * 7)
+        ctx.stroke()
+
+        ctx.globalAlpha = labelAlpha
+        ctx.strokeStyle = ink.getStyle()
+        ctx.lineWidth = 4
+        ctx.strokeText(label, x, y)
+        ctx.fillStyle = highlight
+        ctx.fillText(label, x, y)
+      })
+      ctx.globalAlpha = 1
     }
 
     function draw() {
@@ -211,6 +269,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         ctx.fill()
       }
       ctx.globalAlpha = 1
+      if (pulsing && !motion.matches) drawSkillLabels(pulseTime / neuralPulseDuration, compactFocus)
       if (fade) {
         // Draw the fade into the canvas so Safari only composites one layer.
         ctx.globalCompositeOperation = 'destination-in'
@@ -319,7 +378,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       window.removeEventListener('portfolio-neural-pulse', showStaticPulse)
       window.clearTimeout(pulseReset)
     }
-  }, [pulseStartedAt])
+  }, [pulseStartedAt, skillLabels])
 
   return <canvas ref={ref} className="neural-field" aria-hidden="true" />
 }

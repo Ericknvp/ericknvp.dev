@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import type { IconType } from 'react-icons'
 import { FaAws, FaJava } from 'react-icons/fa'
 import { FiBriefcase, FiCrosshair, FiGlobe, FiLink2, FiMapPin } from 'react-icons/fi'
@@ -66,7 +67,15 @@ const facts = [
   ['Languages', FiGlobe],
 ] as const
 
-export default function Profile() {
+function skillLabel(name: string, locale: string) {
+  return name === 'APIs REST' && locale === 'en' ? 'REST APIs' : name
+}
+
+export function getSkillLabels(locale: string) {
+  return groups.flatMap(group => group.items.map(([name]) => skillLabel(name, locale)))
+}
+
+export default function Profile({ simulation }: { simulation: ReactNode }) {
   const { locale, t } = useLang()
 
   return (
@@ -88,6 +97,7 @@ export default function Profile() {
       </div>
       <div id="skills">
         <h3>{t.skills.title}</h3>
+        {simulation}
         <dl className="skills">
           {groups.map(group => (
             <div key={group.en}>
@@ -95,7 +105,7 @@ export default function Profile() {
               <dd>
                 <ul className="skill-list" data-columns={group.items.length === 9 ? 3 : group.items.length === 5 ? 5 : 4}>
                   {group.items.map(([name, Icon, color]) => (
-                    <li key={name}><Icon aria-hidden="true" color={color} /><span>{name === 'APIs REST' && locale === 'en' ? 'REST APIs' : name}</span></li>
+                    <li key={name}><Icon aria-hidden="true" color={color} /><span>{skillLabel(name, locale)}</span></li>
                   ))}
                 </ul>
               </dd>
