@@ -102,7 +102,10 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       const elapsed = pulseStartedAt.current ? performance.now() - pulseStartedAt.current : -Infinity
       const focus = focusAt(elapsed)
       const restingScale = Math.min(width * 1.2, height) * ((compact ? .49 : .72) - .06 * Math.sin(scroll * .7))
-      const focusedScale = Math.min(width * (compact ? 1.12 : .82), height * .9)
+      const compactFocus = compact || height <= 500
+      const focusedScale = compactFocus
+        ? Math.min(width * .54, height * .49)
+        : Math.min(width * .82, height * .9)
       const scale = restingScale + (focusedScale - restingScale) * focus
       const defaultX = .64 + Math.sin(scroll * 1.4) * (compact ? .09 : .17)
       const restingX = defaultX + (.29 - defaultX) * leftShift
