@@ -105,6 +105,15 @@ export default function Home() {
                 <p className="neural-explanation-note">{spanish
                   ? 'El pulso ilustra cómo avanza una señal por la red. Las etiquetas muestran habilidades de mi portafolio.'
                   : 'The pulse illustrates how a signal travels through the network. The labels show skills from my portfolio.'}</p>
+                <a
+                  className="neural-explanation-source"
+                  href={`https://cloud.google.com/discover/what-is-a-neural-network?hl=${spanish ? 'es-419' : 'en'}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {spanish ? 'Leer más en Google Cloud' : 'Read more on Google Cloud'} <LuArrowUpRight className="inline-arrow" aria-hidden="true" />
+                  <span className="sr-only">{spanish ? ' (abre en otra pestaña)' : ' (opens in a new tab)'}</span>
+                </a>
               </section>
             </details>
           </div>

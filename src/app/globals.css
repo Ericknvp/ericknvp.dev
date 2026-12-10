@@ -247,6 +247,14 @@ main { isolation: isolate; position: relative; }
 .neural-explanation-panel h2 { margin-bottom: .55rem; font-size: 1.15rem; color: var(--signal); }
 .neural-explanation-panel p + p { margin-top: .6rem; }
 .neural-explanation-panel .neural-explanation-note { color: var(--muted); font-size: .875rem; }
+.neural-explanation-source {
+  display: inline-block;
+  margin-top: .7rem;
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.neural-explanation-source:hover { color: var(--paper); }
 @media (max-width: 700px) {
   .neural-orbit-controls { flex-direction: column; }
 }
