@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from 'react'
 import { Color, Euler, PerspectiveCamera, Vector3 } from 'three'
+import { neuralFocusIn, neuralFocusOut, neuralPulseDuration } from './NeuralDemo'
 
 const layerSizes = [9, 18, 30, 38, 30, 18, 9]
 const nodes = layerSizes.flatMap((count, layer) =>
@@ -80,16 +81,34 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
     let frame = 0
     let visible = true
 
+    function smoothStep(progress: number) {
+      const t = Math.max(0, Math.min(1, progress))
+      return t * t * (3 - 2 * t)
+    }
+
+    function focusAt(elapsed: number) {
+      if (motion.matches) return 0
+      const enter = smoothStep(elapsed / neuralFocusIn)
+      const exit = smoothStep((elapsed - neuralFocusIn - neuralPulseDuration) / neuralFocusOut)
+      return enter * (1 - exit)
+    }
+
     function draw() {
       if (!ctx) return
       const compact = width <= 700
       const connections = compact ? mobileEdges : edges
-      const scale = Math.min(width * 1.2, height) * ((compact ? .49 : .72) - .06 * Math.sin(scroll * .7))
+      const elapsed = pulseStartedAt.current ? performance.now() - pulseStartedAt.current : -Infinity
+      const focus = focusAt(elapsed)
+      const restingScale = Math.min(width * 1.2, height) * ((compact ? .49 : .72) - .06 * Math.sin(scroll * .7))
+      const focusedScale = Math.min(width * (compact ? 1.12 : .82), height * .9)
+      const scale = restingScale + (focusedScale - restingScale) * focus
       const defaultX = .64 + Math.sin(scroll * 1.4) * (compact ? .09 : .17)
-      const centerX = width * (defaultX + (.29 - defaultX) * leftShift)
-      const centerY = height * ((compact ? .62 : .52) + Math.cos(scroll) * .08)
-      const prominence = 1 + Math.min(scroll, 1) * .27
-      const nextFadeStop = Math.round((compact ? 47 : 57) * (1 - leftShift) + 12 * leftShift)
+      const restingX = defaultX + (.29 - defaultX) * leftShift
+      const restingY = (compact ? .62 : .52) + Math.cos(scroll) * .08
+      const centerX = width * (restingX + (.5 - restingX) * focus)
+      const centerY = height * (restingY + (.49 - restingY) * focus)
+      const prominence = 1 + Math.min(scroll, 1) * .27 + focus * .46
+      const nextFadeStop = Math.round(((compact ? 47 : 57) * (1 - leftShift) + 12 * leftShift) * (1 - focus))
       if (nextFadeStop !== fadeStop) {
         canvas?.style.setProperty('--neural-fade-stop', nextFadeStop + '%')
         fadeStop = nextFadeStop
@@ -124,9 +143,9 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
         ctx.stroke()
       })
 
-      const elapsed = (performance.now() - pulseStartedAt.current) / 1000
-      const pulsing = pulseStartedAt.current > 0 && elapsed < 2.2
-      const activeLayer = Math.max(0, Math.min(layerSizes.length - 1, (elapsed - .25) * 3.75))
+      const pulseTime = elapsed - (motion.matches ? 0 : neuralFocusIn)
+      const pulsing = pulseTime >= 0 && pulseTime < neuralPulseDuration
+      const activeLayer = pulseTime / neuralPulseDuration * (layerSizes.length - 1)
 
       function activationFor(layer: number) {
         if (!pulsing) return 0
@@ -189,8 +208,12 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       const ease = 1 - Math.exp(-4 * delta)
       scroll += (targetScroll - scroll) * ease
       leftShift += (targetLeftShift - leftShift) * ease
-      rotation.x += (.25 + targetY * .28 - rotation.x) * ease
-      rotation.y += (-.34 + scroll * .72 + Math.sin(phase * .24) * .36 + targetX * .4 - rotation.y) * ease
+      const elapsed = pulseStartedAt.current ? performance.now() - pulseStartedAt.current : -Infinity
+      const focus = focusAt(elapsed)
+      const restingX = .25 + targetY * .28
+      const restingY = -.34 + scroll * .72 + Math.sin(phase * .24) * .36 + targetX * .4
+      rotation.x += (restingX + (.12 - restingX) * focus - rotation.x) * ease
+      rotation.y += (restingY + (.36 - restingY) * focus - rotation.y) * ease
       draw()
       frame = requestAnimationFrame(animate)
     }
@@ -250,7 +273,7 @@ export default function NeuralField({ pulseStartedAt }: { pulseStartedAt: RefObj
       if (!motion.matches) return
       draw()
       window.clearTimeout(pulseReset)
-      pulseReset = window.setTimeout(draw, 2250)
+      pulseReset = window.setTimeout(draw, neuralPulseDuration)
     }
 
     trackScroll()

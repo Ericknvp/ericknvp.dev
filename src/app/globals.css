@@ -201,6 +201,16 @@ main { isolation: isolate; position: relative; }
 .contact { background: linear-gradient(90deg, #191e17d9, #191e1759); }
 
 @media (prefers-reduced-motion: no-preference) {
+  :is(.site-header, .hero-layout, .hero-grid, .portfolio-sections, .site-footer, .portfolio-player) {
+    transition: opacity 420ms var(--ease-out);
+  }
+  body:has(main[data-neural-focused="true"]) :is(.site-header, .hero-layout, .hero-grid, .portfolio-sections, .site-footer, .portfolio-player) {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 240ms;
+  }
+  main[data-neural-focused="true"] .neural-field { opacity: 1; }
+  .neural-field { transition: opacity 420ms var(--ease-out); }
   .hero h1, .hero-copy, .portrait { animation: hero-arrive 650ms var(--ease-out) both; }
   .hero-copy { animation-delay: 80ms; }
   .portrait { animation-delay: 150ms; }

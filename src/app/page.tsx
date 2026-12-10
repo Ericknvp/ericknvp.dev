@@ -10,12 +10,13 @@ import Contact from '@/components/sections/Contact'
 import { useLang } from '@/providers/LanguageProvider'
 import { FaGithub } from 'react-icons/fa'
 import { LuArrowDown, LuArrowUpRight } from 'react-icons/lu'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function Home() {
   const { t, locale, toggle } = useLang()
   const spanish = locale === 'es'
   const pulseStartedAt = useRef(0)
+  const [neuralFocused, setNeuralFocused] = useState(false)
   const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" inert={neuralFocused}>
         <div className="shell header-inner">
           <a className="wordmark" href="#inicio">ericknvp<span>.dev</span></a>
           <nav aria-label={spanish ? 'Navegación principal' : 'Main navigation'}>
@@ -53,7 +54,7 @@ export default function Home() {
           </button>
         </div>
       </header>
-      <main id="inicio" ref={main}>
+      <main id="inicio" ref={main} data-neural-focused={neuralFocused}>
         <NeuralField pulseStartedAt={pulseStartedAt} />
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
@@ -65,30 +66,34 @@ export default function Home() {
             <div className="hero-copy">
               <p className="hero-role">{t.hero.role}</p>
               <p className="hero-description">{t.hero.desc}</p>
-              <div className="hero-actions">
+              <div className="hero-actions" inert={neuralFocused}>
                 <a className="primary-link" href="#projects">{t.hero.cta_projects} <LuArrowDown className="inline-arrow" aria-hidden="true" /></a>
                 <a className="github-link" href="https://github.com/Ericknvp"><FaGithub aria-hidden="true" /> GitHub</a>
               </div>
-              <NeuralDemo spanish={spanish} onRun={() => {
+              <NeuralDemo spanish={spanish} onFocusChange={setNeuralFocused} onRun={() => {
                 pulseStartedAt.current = performance.now()
                 window.dispatchEvent(new Event('portfolio-neural-pulse'))
               }} />
             </div>
-            <figure className="portrait">
+            <figure className="portrait" inert={neuralFocused}>
               <Avatar label={spanish ? 'Retrato de Erick en ASCII' : 'Erick’s ASCII portrait'} />
               <figcaption className="mono"><span>Pereira, Colombia</span><span>ASCII <LuArrowUpRight className="inline-arrow" aria-hidden="true" /></span></figcaption>
             </figure>
           </div>
         </section>
-        <Projects />
-        <Profile />
-        <Contact />
+        <div className="portfolio-sections" inert={neuralFocused}>
+          <Projects />
+          <Profile />
+          <Contact />
+        </div>
       </main>
-      <footer className="shell site-footer">
+      <footer className="shell site-footer" inert={neuralFocused}>
         <small>© {new Date().getFullYear()} {t.footer.copyright}</small>
         <div><a href="https://github.com/Ericknvp/ericknvp.dev">{t.footer.repo} <LuArrowUpRight className="inline-arrow" aria-hidden="true" /></a><a href="https://instagram.com/ericknvp">Instagram <LuArrowUpRight className="inline-arrow" aria-hidden="true" /></a></div>
       </footer>
-      <MusicPlayer spanish={spanish} />
+      <div className="portfolio-player" inert={neuralFocused}>
+        <MusicPlayer spanish={spanish} />
+      </div>
     </>
   )
 }

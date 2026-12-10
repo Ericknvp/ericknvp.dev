@@ -3,8 +3,15 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Stage = 'idle' | 'running' | 'output'
+export const neuralFocusIn = 420
+export const neuralPulseDuration = 1800
+export const neuralFocusOut = 480
 
-export default function NeuralDemo({ spanish, onRun }: { spanish: boolean; onRun: () => void }) {
+export default function NeuralDemo({ spanish, onRun, onFocusChange }: {
+  spanish: boolean
+  onRun: () => void
+  onFocusChange: (focused: boolean) => void
+}) {
   const [stage, setStage] = useState<Stage>('idle')
   const timer = useRef(0)
   const running = stage === 'running'
@@ -20,7 +27,11 @@ export default function NeuralDemo({ spanish, onRun }: { spanish: boolean; onRun
       return
     }
     setStage('running')
-    timer.current = window.setTimeout(() => setStage('output'), 2200)
+    onFocusChange(true)
+    timer.current = window.setTimeout(() => {
+      onFocusChange(false)
+      timer.current = window.setTimeout(() => setStage('output'), neuralFocusOut)
+    }, neuralFocusIn + neuralPulseDuration)
   }
 
   return (
